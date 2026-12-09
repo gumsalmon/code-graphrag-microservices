@@ -1,0 +1,13 @@
+Change Category,Method,Records,Method Micro F1,Method Macro F1,API Micro F1,Containment Spec.
+breaking_input,B1: Graph-Only (hop=3),4,0.857,0.893,0.923,0.000
+breaking_input,B4: Vector-RAG (R=3),12,0.920,0.922,0.941,1.000
+breaking_input,"B5: Code-GraphRAG (hop=3, R=3)",12,0.920,0.833,0.941,1.000
+breaking_response_schema,B1: Graph-Only (hop=3),4,1.000,1.000,1.000,N/A
+breaking_response_schema,B4: Vector-RAG (R=3),12,0.500,0.513,0.650,N/A
+breaking_response_schema,"B5: Code-GraphRAG (hop=3, R=3)",12,0.897,0.750,0.920,N/A
+behavioral_fallback,B1: Graph-Only (hop=3),4,0.857,0.839,0.800,0.000
+behavioral_fallback,B4: Vector-RAG (R=3),12,0.681,0.644,0.462,0.556
+behavioral_fallback,"B5: Code-GraphRAG (hop=3, R=3)",12,0.889,0.814,0.889,0.667
+non_breaking_negative,B1: Graph-Only (hop=3),2,0.000,0.000,0.000,0.000
+non_breaking_negative,B4: Vector-RAG (R=3),6,1.000,0.667,1.000,1.000
+non_breaking_negative,"B5: Code-GraphRAG (hop=3, R=3)",6,1.000,0.667,1.000,1.000

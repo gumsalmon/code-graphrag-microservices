@@ -1,0 +1,16 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "OB-04",
+  "system": "online-boutique",
+  "baseline_commit_sha": "38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
+  "split": "test",
+  "change_category": "breaking_input",
+  "variant_family": "ob_shiporder_us_only_country_restriction",
+  "max_structural_hop": 3,
+  "proto_rel_path": "protos/demo.proto",
+  "seed_id": "shippingservice::shippingservice.main.server#ShipOrder(context.Context,*pb.ShipOrderRequest)",
+  "change_description": "Add strict country restriction inside `shippingservice` `ShipOrder` gRPC handler returning `codes.InvalidArgument` whenever `in.Address.Country != \"US\"`.",
+  "change_intent_query": "ShipOrder gRPC handler generating shipment tracking ID in shippingservice",
+  "retrieval_query": "ShippingService ShipOrder checkoutservice shipOrder PlaceOrder frontend placeOrderHandler",
+  "proposed_patch": "diff --git a/src/shippingservice/main.go b/src/shippingservice/main.go\n--- a/src/shippingservice/main.go\n+++ b/src/shippingservice/main.go\n@@ -142,6 +142,9 @@ func (s *server) GetQuote(ctx context.Context, in *pb.GetQuoteRequest) (*pb.GetQ\n func (s *server) ShipOrder(ctx context.Context, in *pb.ShipOrderRequest) (*pb.ShipOrderResponse, error) {\n \tlog.Info(\"[ShipOrder] received request\")\n \tdefer log.Info(\"[ShipOrder] completed request\")\n+\tif in.Address == nil || in.Address.Country != \"US\" {\n+\t\treturn nil, status.Errorf(codes.InvalidArgument, \"international shipping disabled; only US supported\")\n+\t}\n \t// 1. Create a Tracking ID\n \tbaseAddress := fmt.Sprintf(\"%s, %s, %s\", in.Address.StreetAddress, in.Address.City, in.Address.State)\n \tid := CreateTrackingId(baseAddress)"
+}

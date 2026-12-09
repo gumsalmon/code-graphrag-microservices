@@ -1,0 +1,16 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "OB-05",
+  "system": "online-boutique",
+  "baseline_commit_sha": "38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
+  "split": "test",
+  "change_category": "breaking_input",
+  "variant_family": "ob_getquote_require_non_nil_address_asymmetric",
+  "max_structural_hop": 3,
+  "proto_rel_path": "protos/demo.proto",
+  "seed_id": "shippingservice::shippingservice.main.server#GetQuote(context.Context,*pb.GetQuoteRequest)",
+  "change_description": "Require `in.Address != nil` inside `shippingservice` `GetQuote` gRPC handler, returning `codes.InvalidArgument` when `Address` is nil.",
+  "change_intent_query": "GetQuote gRPC handler computing shipping quote in shippingservice",
+  "retrieval_query": "ShippingService GetQuote Address nil frontend getShippingQuote viewCartHandler checkoutservice quoteShipping",
+  "proposed_patch": "diff --git a/src/shippingservice/main.go b/src/shippingservice/main.go\n--- a/src/shippingservice/main.go\n+++ b/src/shippingservice/main.go\n@@ -120,6 +120,9 @@ func (s *server) GetQuote(ctx context.Context, in *pb.GetQuoteRequest) (*pb.GetQ\n \tlog.Info(\"[GetQuote] received request\")\n \tdefer log.Info(\"[GetQuote] completed request\")\n \n+\tif in.Address == nil {\n+\t\treturn nil, status.Errorf(codes.InvalidArgument, \"shipping address is required for quote\")\n+\t}\n \t// 1. Generate a quote based on the total number of items to be shipped.\n \tcount := 0\n \tfor _, item := range in.Items {"
+}

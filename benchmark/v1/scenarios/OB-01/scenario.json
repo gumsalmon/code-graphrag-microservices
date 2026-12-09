@@ -1,0 +1,16 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "OB-01",
+  "system": "online-boutique",
+  "baseline_commit_sha": "38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
+  "split": "dev",
+  "change_category": "breaking_input",
+  "variant_family": "ob_getproduct_proto_wire_tag",
+  "max_structural_hop": 3,
+  "proto_rel_path": "protos/demo.proto",
+  "seed_id": "productcatalogservice::productcatalogservice.main.productCatalog#GetProduct(context.Context,*pb.GetProductRequest)",
+  "change_description": "Change Protobuf wire field tag of `GetProductRequest.id` from `1` to `99` in `protos/demo.proto` and regenerate `productcatalogservice` stubs while upstream gRPC consumers remain on baseline wire tag `1`.",
+  "change_intent_query": "GetProduct gRPC handler fetch single product by id in product catalog service",
+  "retrieval_query": "ProductCatalogService GetProduct GetProductRequest id checkoutservice prepOrderItems frontend getProduct",
+  "proposed_patch": "diff --git a/protos/demo.proto b/protos/demo.proto\n--- a/protos/demo.proto\n+++ b/protos/demo.proto\n@@ -91,7 +91,7 @@ message ListProductsResponse {\n }\n \n message GetProductRequest {\n-    string id = 1;\n+    string id = 99;\n }\n \n message SearchProductsRequest {"
+}

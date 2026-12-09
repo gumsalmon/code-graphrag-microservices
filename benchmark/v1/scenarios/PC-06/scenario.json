@@ -1,0 +1,15 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "PC-06",
+  "system": "petclinic",
+  "baseline_commit_sha": "3858f9c630cf989bb6809a86edf47c2be78dc9f1",
+  "split": "test",
+  "change_category": "behavioral_fallback",
+  "variant_family": "pc_visits_repo_future_only_filter_3hop",
+  "max_structural_hop": 3,
+  "seed_id": "visits-service::org.springframework.samples.petclinic.visits.model.VisitRepository#findByPetIdIn(Collection<Integer>)",
+  "change_description": "Restrict `VisitRepository#findByPetIdIn(Collection<Integer>)` with a JPQL `@Query` that filters out all past and current-day visits (`v.date > CURRENT_DATE`), returning only future scheduled visits.",
+  "change_intent_query": "repository query findByPetIdIn fetching visits for collection of pet IDs",
+  "retrieval_query": "VisitRepository findByPetIdIn VisitResource read VisitsServiceClient getVisitsForPets ApiGatewayController getOwnerDetails",
+  "proposed_patch": "diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/model/VisitRepository.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/model/VisitRepository.java\n--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/model/VisitRepository.java\n+++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/model/VisitRepository.java\n@@ -34,5 +34,6 @@ public interface VisitRepository extends JpaRepository<Visit, Integer> {\n \n     List<Visit> findByPetId(int petId);\n \n-    List<Visit> findByPetIdIn(Collection<Integer> petIds);\n+    @org.springframework.data.jpa.repository.Query(\"SELECT v FROM Visit v WHERE v.petId IN :petIds AND v.date > CURRENT_DATE\")\n+    List<Visit> findByPetIdIn(@org.springframework.data.repository.query.Param(\"petIds\") Collection<Integer> petIds);\n }"
+}

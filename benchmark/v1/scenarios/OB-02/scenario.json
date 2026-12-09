@@ -1,0 +1,16 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "OB-02",
+  "system": "online-boutique",
+  "baseline_commit_sha": "38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
+  "split": "dev",
+  "change_category": "non_breaking_negative",
+  "variant_family": "ob_getquote_additive_proto3_field",
+  "max_structural_hop": 3,
+  "proto_rel_path": "protos/demo.proto",
+  "seed_id": "shippingservice::shippingservice.main.server#GetQuote(context.Context,*pb.GetQuoteRequest)",
+  "change_description": "Append an optional proto3 field `string carrier_code = 2;` to `GetQuoteResponse` in `protos/demo.proto` while keeping `Money cost_usd = 1;` unchanged.",
+  "change_intent_query": "GetQuote gRPC method calculating shipping cost in shippingservice",
+  "retrieval_query": "ShippingService GetQuote GetQuoteResponse cost_usd checkoutservice quoteShipping frontend getShippingQuote",
+  "proposed_patch": "diff --git a/protos/demo.proto b/protos/demo.proto\n--- a/protos/demo.proto\n+++ b/protos/demo.proto\n@@ -116,6 +116,7 @@ message GetQuoteRequest {\n \n message GetQuoteResponse {\n     Money cost_usd = 1;\n+    string carrier_code = 2;\n }\n \n message ShipOrderRequest {"
+}

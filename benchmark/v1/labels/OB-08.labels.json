@@ -1,0 +1,28 @@
+{
+  "schema": "code-graphrag-benchmark-label/1",
+  "case_id": "OB-08",
+  "system": "online-boutique",
+  "split": "test",
+  "change_category": "behavioral_fallback",
+  "seed_id": "recommendationservice::recommendationservice.recommendation_server.RecommendationService#ListRecommendations(self,request,context)",
+  "impacted_methods": [
+    "frontend::frontend.main.frontendServer#getRecommendations(context.Context,string,[]string)",
+    "frontend::frontend.main.frontendServer#placeOrderHandler(http.ResponseWriter,*http.Request)",
+    "frontend::frontend.main.frontendServer#viewCartHandler(http.ResponseWriter,*http.Request)"
+  ],
+  "method_hop_depths": {
+    "frontend::frontend.main.frontendServer#getRecommendations(context.Context,string,[]string)": 1,
+    "frontend::frontend.main.frontendServer#placeOrderHandler(http.ResponseWriter,*http.Request)": 2,
+    "frontend::frontend.main.frontendServer#viewCartHandler(http.ResponseWriter,*http.Request)": 2
+  },
+  "impacted_apis": [
+    "frontend::REST::GET::/cart",
+    "frontend::REST::POST::/cart/checkout"
+  ],
+  "impacted_services": [
+    "frontend"
+  ],
+  "structurally_reachable_non_impacted_methods": [
+    "frontend::frontend.main.frontendServer#productHandler(http.ResponseWriter,*http.Request)"
+  ]
+}

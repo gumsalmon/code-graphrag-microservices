@@ -1,0 +1,1069 @@
+{
+  "total_validation_failures": 26,
+  "validation_failures_by_category": {
+    "quote_mismatch_e_patch": 9,
+    "ungrounded_dependency_path": 4,
+    "quote_mismatch_other_evidence": 4,
+    "quote_mismatch_e_graph_contract": 3,
+    "empty_citations_non_abstention": 3,
+    "hop_path_length_mismatch": 2,
+    "other_validator_error": 1
+  },
+  "validation_failures_by_config": {
+    "B5_code_graphrag__seed-known__hop-3": 8,
+    "B5_topology_only__seed-known__hop-3": 5,
+    "B5_code_graphrag__seed-known__hop-1": 4,
+    "B5_code_graphrag__seed-known__hop-2": 3,
+    "B5_code_graphrag__seed-semantic__hop-3": 3,
+    "B4_vector_rag__seed-known__hop-na": 3
+  },
+  "validation_failures_by_case": {
+    "PC-04": 6,
+    "OB-09": 5,
+    "OB-03": 3,
+    "OB-05": 3,
+    "OB-06": 2,
+    "OB-08": 2,
+    "OB-04": 1,
+    "OB-07": 1,
+    "PC-03": 1,
+    "PC-08": 1,
+    "PC-09": 1
+  },
+  "conditional_valid_only_by_config": {
+    "B1_graph_only__seed-known__hop-1": {
+      "total_records": 14,
+      "valid_records": 14,
+      "strict_method_macro_f1": 0.572562,
+      "valid_only_method_micro_f1": 0.603774,
+      "valid_only_method_macro_f1": 0.572562
+    },
+    "B1_graph_only__seed-known__hop-2": {
+      "total_records": 14,
+      "valid_records": 14,
+      "strict_method_macro_f1": 0.743331,
+      "valid_only_method_micro_f1": 0.788732,
+      "valid_only_method_macro_f1": 0.743331
+    },
+    "B1_graph_only__seed-known__hop-3": {
+      "total_records": 14,
+      "valid_records": 14,
+      "strict_method_macro_f1": 0.780612,
+      "valid_only_method_micro_f1": 0.839506,
+      "valid_only_method_macro_f1": 0.780612
+    },
+    "B1_graph_only__seed-semantic__hop-1": {
+      "total_records": 14,
+      "valid_records": 14,
+      "strict_method_macro_f1": 0.453515,
+      "valid_only_method_micro_f1": 0.54902,
+      "valid_only_method_macro_f1": 0.453515
+    },
+    "B1_graph_only__seed-semantic__hop-2": {
+      "total_records": 14,
+      "valid_records": 14,
+      "strict_method_macro_f1": 0.624284,
+      "valid_only_method_micro_f1": 0.746269,
+      "valid_only_method_macro_f1": 0.624284
+    },
+    "B1_graph_only__seed-semantic__hop-3": {
+      "total_records": 14,
+      "valid_records": 14,
+      "strict_method_macro_f1": 0.673469,
+      "valid_only_method_micro_f1": 0.815789,
+      "valid_only_method_macro_f1": 0.673469
+    },
+    "B4_vector_rag__seed-known__hop-na": {
+      "total_records": 42,
+      "valid_records": 39,
+      "strict_method_macro_f1": 0.689494,
+      "valid_only_method_micro_f1": 0.687117,
+      "valid_only_method_macro_f1": 0.742532
+    },
+    "B4_vector_rag__seed-semantic__hop-na": {
+      "total_records": 14,
+      "valid_records": 14,
+      "strict_method_macro_f1": 0.674943,
+      "valid_only_method_micro_f1": 0.641509,
+      "valid_only_method_macro_f1": 0.674943
+    },
+    "B5_code_graphrag__seed-known__hop-1": {
+      "total_records": 14,
+      "valid_records": 10,
+      "strict_method_macro_f1": 0.493197,
+      "valid_only_method_micro_f1": 0.647059,
+      "valid_only_method_macro_f1": 0.690476
+    },
+    "B5_code_graphrag__seed-known__hop-2": {
+      "total_records": 14,
+      "valid_records": 11,
+      "strict_method_macro_f1": 0.729726,
+      "valid_only_method_micro_f1": 0.88,
+      "valid_only_method_macro_f1": 0.928742
+    },
+    "B5_code_graphrag__seed-known__hop-3": {
+      "total_records": 42,
+      "valid_records": 34,
+      "strict_method_macro_f1": 0.780159,
+      "valid_only_method_micro_f1": 0.971751,
+      "valid_only_method_macro_f1": 0.963725
+    },
+    "B5_code_graphrag__seed-semantic__hop-3": {
+      "total_records": 14,
+      "valid_records": 11,
+      "strict_method_macro_f1": 0.771429,
+      "valid_only_method_micro_f1": 0.981818,
+      "valid_only_method_macro_f1": 0.981818
+    },
+    "B5_topology_only__seed-known__hop-3": {
+      "total_records": 14,
+      "valid_records": 9,
+      "strict_method_macro_f1": 0.607143,
+      "valid_only_method_micro_f1": 0.956522,
+      "valid_only_method_macro_f1": 0.944444
+    }
+  },
+  "semantic_seed_localization": {
+    "exact_matches": 12,
+    "total_cases": 14,
+    "accuracy": 0.857143,
+    "misses": [
+      {
+        "case_id": "OB-03",
+        "system": "online-boutique",
+        "known_seed_id": "emailservice::emailservice.email_server.DummyEmailService#SendOrderConfirmation(self,request,context)",
+        "semantic_seed_id": "emailservice::emailservice.email_server.EmailService#SendOrderConfirmation(self,request,context)",
+        "exact_match": false
+      },
+      {
+        "case_id": "PC-04",
+        "system": "petclinic",
+        "known_seed_id": "visits-service::org.springframework.samples.petclinic.visits.web.VisitResource#read(List<Integer>)",
+        "semantic_seed_id": "visits-service::org.springframework.samples.petclinic.visits.model.Visit#getPetId()",
+        "exact_match": false
+      }
+    ],
+    "per_case": [
+      {
+        "case_id": "OB-03",
+        "system": "online-boutique",
+        "known_seed_id": "emailservice::emailservice.email_server.DummyEmailService#SendOrderConfirmation(self,request,context)",
+        "semantic_seed_id": "emailservice::emailservice.email_server.EmailService#SendOrderConfirmation(self,request,context)",
+        "exact_match": false
+      },
+      {
+        "case_id": "OB-04",
+        "system": "online-boutique",
+        "known_seed_id": "shippingservice::shippingservice.main.server#ShipOrder(context.Context,*pb.ShipOrderRequest)",
+        "semantic_seed_id": "shippingservice::shippingservice.main.server#ShipOrder(context.Context,*pb.ShipOrderRequest)",
+        "exact_match": true
+      },
+      {
+        "case_id": "OB-05",
+        "system": "online-boutique",
+        "known_seed_id": "shippingservice::shippingservice.main.server#GetQuote(context.Context,*pb.GetQuoteRequest)",
+        "semantic_seed_id": "shippingservice::shippingservice.main.server#GetQuote(context.Context,*pb.GetQuoteRequest)",
+        "exact_match": true
+      },
+      {
+        "case_id": "OB-06",
+        "system": "online-boutique",
+        "known_seed_id": "shippingservice::shippingservice.main.server#GetQuote(context.Context,*pb.GetQuoteRequest)",
+        "semantic_seed_id": "shippingservice::shippingservice.main.server#GetQuote(context.Context,*pb.GetQuoteRequest)",
+        "exact_match": true
+      },
+      {
+        "case_id": "OB-07",
+        "system": "online-boutique",
+        "known_seed_id": "productcatalogservice::productcatalogservice.main.productCatalog#ListProducts(context.Context,*pb.Empty)",
+        "semantic_seed_id": "productcatalogservice::productcatalogservice.main.productCatalog#ListProducts(context.Context,*pb.Empty)",
+        "exact_match": true
+      },
+      {
+        "case_id": "OB-08",
+        "system": "online-boutique",
+        "known_seed_id": "recommendationservice::recommendationservice.recommendation_server.RecommendationService#ListRecommendations(self,request,context)",
+        "semantic_seed_id": "recommendationservice::recommendationservice.recommendation_server.RecommendationService#ListRecommendations(self,request,context)",
+        "exact_match": true
+      },
+      {
+        "case_id": "OB-09",
+        "system": "online-boutique",
+        "known_seed_id": "shippingservice::shippingservice.main#CreateQuoteFromCount(int)",
+        "semantic_seed_id": "shippingservice::shippingservice.main#CreateQuoteFromCount(int)",
+        "exact_match": true
+      },
+      {
+        "case_id": "PC-03",
+        "system": "petclinic",
+        "known_seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.OwnerResource#findOwner(int)",
+        "semantic_seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.OwnerResource#findOwner(int)",
+        "exact_match": true
+      },
+      {
+        "case_id": "PC-04",
+        "system": "petclinic",
+        "known_seed_id": "visits-service::org.springframework.samples.petclinic.visits.web.VisitResource#read(List<Integer>)",
+        "semantic_seed_id": "visits-service::org.springframework.samples.petclinic.visits.model.Visit#getPetId()",
+        "exact_match": false
+      },
+      {
+        "case_id": "PC-05",
+        "system": "petclinic",
+        "known_seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.OwnerResource#findOwner(int)",
+        "semantic_seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.OwnerResource#findOwner(int)",
+        "exact_match": true
+      },
+      {
+        "case_id": "PC-06",
+        "system": "petclinic",
+        "known_seed_id": "visits-service::org.springframework.samples.petclinic.visits.model.VisitRepository#findByPetIdIn(Collection<Integer>)",
+        "semantic_seed_id": "visits-service::org.springframework.samples.petclinic.visits.model.VisitRepository#findByPetIdIn(Collection<Integer>)",
+        "exact_match": true
+      },
+      {
+        "case_id": "PC-07",
+        "system": "petclinic",
+        "known_seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.mapper.OwnerEntityMapper#map(Owner,OwnerRequest)",
+        "semantic_seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.mapper.OwnerEntityMapper#map(Owner,OwnerRequest)",
+        "exact_match": true
+      },
+      {
+        "case_id": "PC-08",
+        "system": "petclinic",
+        "known_seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.PetResource#save(Pet,PetRequest)",
+        "semantic_seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.PetResource#save(Pet,PetRequest)",
+        "exact_match": true
+      },
+      {
+        "case_id": "PC-09",
+        "system": "petclinic",
+        "known_seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.OwnerResource#findOwner(int)",
+        "semantic_seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.OwnerResource#findOwner(int)",
+        "exact_match": true
+      }
+    ]
+  },
+  "per_case_main_comparison": {
+    "OB-03": {
+      "B1": {
+        "system": "online-boutique",
+        "category": "behavioral_fallback",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 0.5,
+        "api_f1_mean": 0.0,
+        "service_f1_mean": 0.6667,
+        "method_tp_mean": 1.0,
+        "method_fp_mean": 2.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "online-boutique",
+        "category": "behavioral_fallback",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 0.6111,
+        "api_f1_mean": 0.6667,
+        "service_f1_mean": 0.8889,
+        "method_tp_mean": 1.0,
+        "method_fp_mean": 1.33,
+        "method_fn_mean": 0.0
+      },
+      "B5": {
+        "system": "online-boutique",
+        "category": "behavioral_fallback",
+        "reps": 3,
+        "valid_reps": 2,
+        "method_f1_mean": 0.3889,
+        "api_f1_mean": 0.3333,
+        "service_f1_mean": 0.5556,
+        "method_tp_mean": 0.67,
+        "method_fp_mean": 1.0,
+        "method_fn_mean": 0.33
+      }
+    },
+    "OB-04": {
+      "B1": {
+        "system": "online-boutique",
+        "category": "breaking_input",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 3.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "online-boutique",
+        "category": "breaking_input",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 0.8,
+        "api_f1_mean": 0.7778,
+        "service_f1_mean": 0.7778,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 1.0
+      },
+      "B5": {
+        "system": "online-boutique",
+        "category": "breaking_input",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 3.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      }
+    },
+    "OB-05": {
+      "B1": {
+        "system": "online-boutique",
+        "category": "breaking_input",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 0.5714,
+        "api_f1_mean": 0.6667,
+        "service_f1_mean": 0.6667,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 3.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "online-boutique",
+        "category": "breaking_input",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 0.8889,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 1.67,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.33
+      },
+      "B5": {
+        "system": "online-boutique",
+        "category": "breaking_input",
+        "reps": 3,
+        "valid_reps": 2,
+        "method_f1_mean": 0.6667,
+        "api_f1_mean": 0.6667,
+        "service_f1_mean": 0.6667,
+        "method_tp_mean": 1.33,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.67
+      }
+    },
+    "OB-06": {
+      "B1": {
+        "system": "online-boutique",
+        "category": "breaking_response_schema",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 5.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "online-boutique",
+        "category": "breaking_response_schema",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 0.5714,
+        "api_f1_mean": 0.6667,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 3.0
+      },
+      "B5": {
+        "system": "online-boutique",
+        "category": "breaking_response_schema",
+        "reps": 3,
+        "valid_reps": 2,
+        "method_f1_mean": 0.6667,
+        "api_f1_mean": 0.6667,
+        "service_f1_mean": 0.6667,
+        "method_tp_mean": 3.33,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 1.67
+      }
+    },
+    "OB-07": {
+      "B1": {
+        "system": "online-boutique",
+        "category": "breaking_response_schema",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 7.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "online-boutique",
+        "category": "breaking_response_schema",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 0.3148,
+        "api_f1_mean": 0.4127,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 1.33,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 5.67
+      },
+      "B5": {
+        "system": "online-boutique",
+        "category": "breaking_response_schema",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 7.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      }
+    },
+    "OB-08": {
+      "B1": {
+        "system": "online-boutique",
+        "category": "behavioral_fallback",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 0.8571,
+        "api_f1_mean": 0.8,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 3.0,
+        "method_fp_mean": 1.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "online-boutique",
+        "category": "behavioral_fallback",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 0.5,
+        "api_f1_mean": 0.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 1.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 2.0
+      },
+      "B5": {
+        "system": "online-boutique",
+        "category": "behavioral_fallback",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 0.8667,
+        "api_f1_mean": 0.7778,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.33,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.67
+      }
+    },
+    "OB-09": {
+      "B1": {
+        "system": "online-boutique",
+        "category": "non_breaking_negative",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 0.0,
+        "api_f1_mean": 0.0,
+        "service_f1_mean": 0.0,
+        "method_tp_mean": 0.0,
+        "method_fp_mean": 5.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "online-boutique",
+        "category": "non_breaking_negative",
+        "reps": 3,
+        "valid_reps": 2,
+        "method_f1_mean": 0.6667,
+        "api_f1_mean": 0.6667,
+        "service_f1_mean": 0.6667,
+        "method_tp_mean": 0.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B5": {
+        "system": "online-boutique",
+        "category": "non_breaking_negative",
+        "reps": 3,
+        "valid_reps": 1,
+        "method_f1_mean": 0.3333,
+        "api_f1_mean": 0.3333,
+        "service_f1_mean": 0.3333,
+        "method_tp_mean": 0.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      }
+    },
+    "PC-03": {
+      "B1": {
+        "system": "petclinic",
+        "category": "breaking_input",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "petclinic",
+        "category": "breaking_input",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B5": {
+        "system": "petclinic",
+        "category": "breaking_input",
+        "reps": 3,
+        "valid_reps": 2,
+        "method_f1_mean": 0.6667,
+        "api_f1_mean": 0.6667,
+        "service_f1_mean": 0.6667,
+        "method_tp_mean": 1.33,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.67
+      }
+    },
+    "PC-04": {
+      "B1": {
+        "system": "petclinic",
+        "category": "breaking_response_schema",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "petclinic",
+        "category": "breaking_response_schema",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 0.1667,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 0.33,
+        "method_fp_mean": 1.0,
+        "method_fn_mean": 1.67
+      },
+      "B5": {
+        "system": "petclinic",
+        "category": "breaking_response_schema",
+        "reps": 3,
+        "valid_reps": 1,
+        "method_f1_mean": 0.3333,
+        "api_f1_mean": 0.3333,
+        "service_f1_mean": 0.3333,
+        "method_tp_mean": 0.67,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 1.33
+      }
+    },
+    "PC-05": {
+      "B1": {
+        "system": "petclinic",
+        "category": "breaking_response_schema",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "petclinic",
+        "category": "breaking_response_schema",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B5": {
+        "system": "petclinic",
+        "category": "breaking_response_schema",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      }
+    },
+    "PC-06": {
+      "B1": {
+        "system": "petclinic",
+        "category": "behavioral_fallback",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 3.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "petclinic",
+        "category": "behavioral_fallback",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 0.8,
+        "api_f1_mean": 0.3333,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 1.0
+      },
+      "B5": {
+        "system": "petclinic",
+        "category": "behavioral_fallback",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 3.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      }
+    },
+    "PC-07": {
+      "B1": {
+        "system": "petclinic",
+        "category": "breaking_input",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "petclinic",
+        "category": "breaking_input",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B5": {
+        "system": "petclinic",
+        "category": "breaking_input",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      }
+    },
+    "PC-08": {
+      "B1": {
+        "system": "petclinic",
+        "category": "behavioral_fallback",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "petclinic",
+        "category": "behavioral_fallback",
+        "reps": 3,
+        "valid_reps": 2,
+        "method_f1_mean": 0.6667,
+        "api_f1_mean": 0.6667,
+        "service_f1_mean": 0.6667,
+        "method_tp_mean": 1.33,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.67
+      },
+      "B5": {
+        "system": "petclinic",
+        "category": "behavioral_fallback",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 2.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      }
+    },
+    "PC-09": {
+      "B1": {
+        "system": "petclinic",
+        "category": "non_breaking_negative",
+        "reps": 1,
+        "valid_reps": 1,
+        "method_f1_mean": 0.0,
+        "api_f1_mean": 0.0,
+        "service_f1_mean": 0.0,
+        "method_tp_mean": 0.0,
+        "method_fp_mean": 2.0,
+        "method_fn_mean": 0.0
+      },
+      "B4": {
+        "system": "petclinic",
+        "category": "non_breaking_negative",
+        "reps": 3,
+        "valid_reps": 2,
+        "method_f1_mean": 0.6667,
+        "api_f1_mean": 0.6667,
+        "service_f1_mean": 0.6667,
+        "method_tp_mean": 0.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      },
+      "B5": {
+        "system": "petclinic",
+        "category": "non_breaking_negative",
+        "reps": 3,
+        "valid_reps": 3,
+        "method_f1_mean": 1.0,
+        "api_f1_mean": 1.0,
+        "service_f1_mean": 1.0,
+        "method_tp_mean": 0.0,
+        "method_fp_mean": 0.0,
+        "method_fn_mean": 0.0
+      }
+    }
+  },
+  "validation_failures_detail": [
+    {
+      "case_id": "OB-03",
+      "system": "online-boutique",
+      "config_id": "B5_code_graphrag__seed-known__hop-3",
+      "repetition": 1,
+      "error_count": 2,
+      "primary_category": "quote_mismatch_e_graph_contract",
+      "primary_error": "response.api_impacts[0].citations[0]: quote not found verbatim in evidence 'E_GRAPH_CONTRACT'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T035117636Z-2c11f981",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-3__rep-1.validation.json"
+    },
+    {
+      "case_id": "OB-03",
+      "system": "online-boutique",
+      "config_id": "B5_code_graphrag__seed-known__hop-2",
+      "repetition": 1,
+      "error_count": 1,
+      "primary_category": "quote_mismatch_e_graph_contract",
+      "primary_error": "response.api_impacts[0].citations[0]: quote not found verbatim in evidence 'E_GRAPH_CONTRACT'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T035213350Z-af84f63f",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-2.validation.json"
+    },
+    {
+      "case_id": "OB-03",
+      "system": "online-boutique",
+      "config_id": "B5_code_graphrag__seed-semantic__hop-3",
+      "repetition": 1,
+      "error_count": 2,
+      "primary_category": "ungrounded_dependency_path",
+      "primary_error": "response.method_impacts[0].dependency_path: path [\"checkoutservice::checkoutservice.main.checkoutService#sendOrderConfirmation(context.Context,string,*pb.OrderResult)\",\"emailservice::emailservice.email_server.EmailService#SendOrderConfirmation(self,request,context)\"] is not in request.supplied_witness_paths",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T035213350Z-af84f63f",
+      "validation_file": "results/B5_code_graphrag__seed-semantic__hop-3.validation.json"
+    },
+    {
+      "case_id": "OB-04",
+      "system": "online-boutique",
+      "config_id": "B5_code_graphrag__seed-semantic__hop-3",
+      "repetition": 1,
+      "error_count": 1,
+      "primary_category": "quote_mismatch_e_patch",
+      "primary_error": "response.summary.citations[0]: quote not found verbatim in evidence 'E_PATCH'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T035425815Z-b5e49c7e",
+      "validation_file": "results/B5_code_graphrag__seed-semantic__hop-3.validation.json"
+    },
+    {
+      "case_id": "OB-05",
+      "system": "online-boutique",
+      "config_id": "B5_code_graphrag__seed-known__hop-3",
+      "repetition": 1,
+      "error_count": 1,
+      "primary_category": "quote_mismatch_e_patch",
+      "primary_error": "response.summary.citations[0]: quote not found verbatim in evidence 'E_PATCH'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T035605588Z-10b728a9",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-3__rep-1.validation.json"
+    },
+    {
+      "case_id": "OB-05",
+      "system": "online-boutique",
+      "config_id": "B5_code_graphrag__seed-known__hop-1",
+      "repetition": 1,
+      "error_count": 3,
+      "primary_category": "quote_mismatch_other_evidence",
+      "primary_error": "response.summary.citations[1]: quote not found verbatim in evidence 'E_GRAPH_H1_02'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T035744459Z-cdf7e943",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-1.validation.json"
+    },
+    {
+      "case_id": "OB-05",
+      "system": "online-boutique",
+      "config_id": "B5_topology_only__seed-known__hop-3",
+      "repetition": 1,
+      "error_count": 1,
+      "primary_category": "quote_mismatch_e_patch",
+      "primary_error": "response.method_impacts[0].citations[1]: quote not found verbatim in evidence 'E_PATCH'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T035744459Z-cdf7e943",
+      "validation_file": "results/B5_topology_only__seed-known__hop-3.validation.json"
+    },
+    {
+      "case_id": "OB-06",
+      "system": "online-boutique",
+      "config_id": "B5_code_graphrag__seed-known__hop-3",
+      "repetition": 3,
+      "error_count": 5,
+      "primary_category": "empty_citations_non_abstention",
+      "primary_error": "response.api_impacts[1]: empty citations permitted ONLY for pure abstention (all enums unknown, counts null)",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T035916998Z-8ccd2fff",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-3__rep-3.validation.json"
+    },
+    {
+      "case_id": "OB-06",
+      "system": "online-boutique",
+      "config_id": "B5_topology_only__seed-known__hop-3",
+      "repetition": 1,
+      "error_count": 1,
+      "primary_category": "quote_mismatch_other_evidence",
+      "primary_error": "response.api_impacts[0].citations[0]: quote not found verbatim in evidence 'E_GRAPH_H3_05'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T040014738Z-183d1060",
+      "validation_file": "results/B5_topology_only__seed-known__hop-3.validation.json"
+    },
+    {
+      "case_id": "OB-07",
+      "system": "online-boutique",
+      "config_id": "B5_code_graphrag__seed-known__hop-1",
+      "repetition": 1,
+      "error_count": 1,
+      "primary_category": "quote_mismatch_e_graph_contract",
+      "primary_error": "response.service_impacts[1].citations[0]: quote not found verbatim in evidence 'E_GRAPH_CONTRACT'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T040243531Z-b2a38952",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-1.validation.json"
+    },
+    {
+      "case_id": "OB-08",
+      "system": "online-boutique",
+      "config_id": "B5_code_graphrag__seed-known__hop-2",
+      "repetition": 1,
+      "error_count": 7,
+      "primary_category": "empty_citations_non_abstention",
+      "primary_error": "response.api_impacts[0]: empty citations permitted ONLY for pure abstention (all enums unknown, counts null)",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T040510297Z-014dd216",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-2.validation.json"
+    },
+    {
+      "case_id": "OB-08",
+      "system": "online-boutique",
+      "config_id": "B5_topology_only__seed-known__hop-3",
+      "repetition": 1,
+      "error_count": 1,
+      "primary_category": "empty_citations_non_abstention",
+      "primary_error": "response.api_impacts[0]: empty citations permitted ONLY for pure abstention (all enums unknown, counts null)",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T040510297Z-014dd216",
+      "validation_file": "results/B5_topology_only__seed-known__hop-3.validation.json"
+    },
+    {
+      "case_id": "OB-09",
+      "system": "online-boutique",
+      "config_id": "B4_vector_rag__seed-known__hop-na",
+      "repetition": 1,
+      "error_count": 3,
+      "primary_category": "quote_mismatch_e_patch",
+      "primary_error": "response.summary.citations[0]: quote not found verbatim in evidence 'E_PATCH'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T040630300Z-c900a060",
+      "validation_file": "results/B4_vector_rag__seed-known__hop-na__rep-1.validation.json"
+    },
+    {
+      "case_id": "OB-09",
+      "system": "online-boutique",
+      "config_id": "B5_code_graphrag__seed-known__hop-3",
+      "repetition": 2,
+      "error_count": 1,
+      "primary_category": "quote_mismatch_e_patch",
+      "primary_error": "response.summary.citations[0]: quote not found verbatim in evidence 'E_PATCH'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T040630300Z-c900a060",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-3__rep-2.validation.json"
+    },
+    {
+      "case_id": "OB-09",
+      "system": "online-boutique",
+      "config_id": "B5_code_graphrag__seed-known__hop-3",
+      "repetition": 3,
+      "error_count": 10,
+      "primary_category": "quote_mismatch_e_patch",
+      "primary_error": "response.summary.citations[0]: quote not found verbatim in evidence 'E_PATCH'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T040630300Z-c900a060",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-3__rep-3.validation.json"
+    },
+    {
+      "case_id": "OB-09",
+      "system": "online-boutique",
+      "config_id": "B5_code_graphrag__seed-known__hop-1",
+      "repetition": 1,
+      "error_count": 2,
+      "primary_category": "quote_mismatch_e_patch",
+      "primary_error": "response.summary.citations[0]: quote not found verbatim in evidence 'E_PATCH'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T040720918Z-51c1c73e",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-1.validation.json"
+    },
+    {
+      "case_id": "OB-09",
+      "system": "online-boutique",
+      "config_id": "B5_topology_only__seed-known__hop-3",
+      "repetition": 1,
+      "error_count": 3,
+      "primary_category": "quote_mismatch_e_patch",
+      "primary_error": "response.summary.citations[0]: quote not found verbatim in evidence 'E_PATCH'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T040720918Z-51c1c73e",
+      "validation_file": "results/B5_topology_only__seed-known__hop-3.validation.json"
+    },
+    {
+      "case_id": "PC-03",
+      "system": "petclinic",
+      "config_id": "B5_code_graphrag__seed-known__hop-3",
+      "repetition": 2,
+      "error_count": 1,
+      "primary_category": "quote_mismatch_e_patch",
+      "primary_error": "response.summary.citations[1]: quote not found verbatim in evidence 'E_PATCH'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T040845726Z-2d2a7757",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-3__rep-2.validation.json"
+    },
+    {
+      "case_id": "PC-04",
+      "system": "petclinic",
+      "config_id": "B5_code_graphrag__seed-known__hop-3",
+      "repetition": 1,
+      "error_count": 1,
+      "primary_category": "ungrounded_dependency_path",
+      "primary_error": "response.method_impacts[2].dependency_path: path [\"api-gateway::org.springframework.samples.petclinic.api.boundary.web.ApiGatewayController#addVisitsToOwner(OwnerDetails)\",\"api-gateway::org.springframework.samples.petclinic.api.application.VisitsServiceClient#getVisitsForPets(List<Integer>)\",\"visits-service::org.springframework.samples.petclinic.visits.web.VisitResource#read(List<Integer>)\"] is not in request.supplied_witness_paths",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T041042751Z-5b9aae8c",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-3__rep-1.validation.json"
+    },
+    {
+      "case_id": "PC-04",
+      "system": "petclinic",
+      "config_id": "B5_code_graphrag__seed-known__hop-3",
+      "repetition": 2,
+      "error_count": 1,
+      "primary_category": "quote_mismatch_other_evidence",
+      "primary_error": "response.method_impacts[1].citations[0]: quote not found verbatim in evidence 'E_VEC_BACKFILL_23'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T041042751Z-5b9aae8c",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-3__rep-2.validation.json"
+    },
+    {
+      "case_id": "PC-04",
+      "system": "petclinic",
+      "config_id": "B5_code_graphrag__seed-known__hop-1",
+      "repetition": 1,
+      "error_count": 1,
+      "primary_category": "ungrounded_dependency_path",
+      "primary_error": "response.method_impacts[1].dependency_path: path [\"api-gateway::org.springframework.samples.petclinic.api.boundary.web.ApiGatewayController#addVisitsToOwner(OwnerDetails)\",\"api-gateway::org.springframework.samples.petclinic.api.application.VisitsServiceClient#getVisitsForPets(List<Integer>)\",\"visits-service::org.springframework.samples.petclinic.visits.web.VisitResource#read(List<Integer>)\"] is not in request.supplied_witness_paths",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T041132549Z-ce4d82b4",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-1.validation.json"
+    },
+    {
+      "case_id": "PC-04",
+      "system": "petclinic",
+      "config_id": "B5_code_graphrag__seed-known__hop-2",
+      "repetition": 1,
+      "error_count": 1,
+      "primary_category": "quote_mismatch_other_evidence",
+      "primary_error": "response.method_impacts[1].citations[0]: quote not found verbatim in evidence 'E_VEC_BACKFILL_23'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T041132549Z-ce4d82b4",
+      "validation_file": "results/B5_code_graphrag__seed-known__hop-2.validation.json"
+    },
+    {
+      "case_id": "PC-04",
+      "system": "petclinic",
+      "config_id": "B5_topology_only__seed-known__hop-3",
+      "repetition": 1,
+      "error_count": 1,
+      "primary_category": "other_validator_error",
+      "primary_error": "response.method_impacts[2].dependency_path: must start with entity_id 'api-gateway::org.springframework.samples.petclinic.api.boundary.web.ApiGatewayController#addVisitsToOwner(OwnerDetails)', got 'api-gateway::org.springframework.samples.petclinic.api.boundary.web.ApiGatewayController#getOwnerDetails(int)'",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T041132549Z-ce4d82b4",
+      "validation_file": "results/B5_topology_only__seed-known__hop-3.validation.json"
+    },
+    {
+      "case_id": "PC-04",
+      "system": "petclinic",
+      "config_id": "B5_code_graphrag__seed-semantic__hop-3",
+      "repetition": 1,
+      "error_count": 2,
+      "primary_category": "ungrounded_dependency_path",
+      "primary_error": "response.method_impacts[0].dependency_path: path [\"api-gateway::org.springframework.samples.petclinic.api.application.VisitsServiceClient#getVisitsForPets(List<Integer>)\",\"visits-service::org.springframework.samples.petclinic.visits.web.VisitResource#read(List<Integer>)\",\"visits-service::org.springframework.samples.petclinic.visits.model.Visit#getPetId()\"] is not in request.supplied_witness_paths",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T041132549Z-ce4d82b4",
+      "validation_file": "results/B5_code_graphrag__seed-semantic__hop-3.validation.json"
+    },
+    {
+      "case_id": "PC-08",
+      "system": "petclinic",
+      "config_id": "B4_vector_rag__seed-known__hop-na",
+      "repetition": 3,
+      "error_count": 2,
+      "primary_category": "hop_path_length_mismatch",
+      "primary_error": "response.method_impacts[0]: logical_hops (2) != dependency_path.length - 1 (1)",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T041907549Z-53b3499a",
+      "validation_file": "results/B4_vector_rag__seed-known__hop-na__rep-3.validation.json"
+    },
+    {
+      "case_id": "PC-09",
+      "system": "petclinic",
+      "config_id": "B4_vector_rag__seed-known__hop-na",
+      "repetition": 1,
+      "error_count": 2,
+      "primary_category": "hop_path_length_mismatch",
+      "primary_error": "response.method_impacts[0]: logical_hops (2) != dependency_path.length - 1 (1)",
+      "infer_run_dir": "handoff-out/unified-infer/20261209T042115332Z-e1ddb867",
+      "validation_file": "results/B4_vector_rag__seed-known__hop-na__rep-1.validation.json"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+diff --git a/src/recommendationservice/recommendation_server.py b/src/recommendationservice/recommendation_server.py
+--- a/src/recommendationservice/recommendation_server.py
++++ b/src/recommendationservice/recommendation_server.py
+@@ -68,6 +68,8 @@ def initStackdriverProfiling():
+ 
+ class RecommendationService(demo_pb2_grpc.RecommendationServiceServicer):
+     def ListRecommendations(self, request, context):
++        if not request.product_ids:
++            context.abort(grpc.StatusCode.INVALID_ARGUMENT, 'at least one product_id is required')
+         max_responses = 5
+         # fetch list of products from product catalog stub
+         cat_response = product_catalog_stub.ListProducts(demo_pb2.Empty())

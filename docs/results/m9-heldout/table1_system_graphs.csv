@@ -1,0 +1,3 @@
+System,Languages & Protocol,Services,Classes,Methods,Endpoints,Total Nodes,Total Edges,Cross-Svc Edges,Span Errors,Index Time,Build LLM Tokens
+Spring PetClinic,Java / Spring REST+YAML,4,42,123,14,193,261,5,0,7.71s,0
+Online Boutique,Go+Python / gRPC Protobuf,6,34,141,19,200,337,10,0,10.25s,0

@@ -1,0 +1,12 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java
+@@ -76,7 +76,7 @@ class VisitResource {
+     }
+ 
+     record Visits(
+-        List<Visit> items
++        List<Visit> visitRecords
+     ) {
+     }
+ }

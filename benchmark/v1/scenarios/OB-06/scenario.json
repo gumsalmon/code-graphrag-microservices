@@ -1,0 +1,16 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "OB-06",
+  "system": "online-boutique",
+  "baseline_commit_sha": "38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
+  "split": "test",
+  "change_category": "breaking_response_schema",
+  "variant_family": "ob_getquote_response_cost_usd_wire_tag",
+  "max_structural_hop": 3,
+  "proto_rel_path": "protos/demo.proto",
+  "seed_id": "shippingservice::shippingservice.main.server#GetQuote(context.Context,*pb.GetQuoteRequest)",
+  "change_description": "Change Protobuf wire field tag of `GetQuoteResponse.cost_usd` from `1` to `10` in `protos/demo.proto` and regenerate `shippingservice` while `frontend` and `checkoutservice` remain on baseline wire tag `1`.",
+  "change_intent_query": "GetQuoteResponse cost_usd shipping quote gRPC handler in shippingservice",
+  "retrieval_query": "GetQuoteResponse cost_usd GetQuote frontend getShippingQuote viewCartHandler checkoutservice quoteShipping PlaceOrder",
+  "proposed_patch": "diff --git a/protos/demo.proto b/protos/demo.proto\n--- a/protos/demo.proto\n+++ b/protos/demo.proto\n@@ -115,7 +115,7 @@ message GetQuoteRequest {\n }\n \n message GetQuoteResponse {\n-    Money cost_usd = 1;\n+    Money cost_usd = 10;\n }\n \n message ShipOrderRequest {"
+}

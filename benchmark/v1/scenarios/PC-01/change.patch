@@ -1,0 +1,14 @@
+diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java
+--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java
++++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java
+@@ -70,7 +70,9 @@ class VisitResource {
+     }
+ 
+     @GetMapping("pets/visits")
+-    public Visits read(@RequestParam("petId") List<Integer> petIds) {
++    public Visits read(
++        @RequestParam("petId") List<Integer> petIds,
++        @RequestParam("includeDetails") boolean includeDetails) {
+         final List<Visit> byPetIdIn = visitRepository.findByPetIdIn(petIds);
+         return new Visits(byPetIdIn);
+     }

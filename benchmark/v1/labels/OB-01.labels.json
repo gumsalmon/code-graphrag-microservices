@@ -1,0 +1,45 @@
+{
+  "schema": "code-graphrag-benchmark-label/1",
+  "case_id": "OB-01",
+  "system": "online-boutique",
+  "split": "dev",
+  "change_category": "breaking_input",
+  "seed_id": "productcatalogservice::productcatalogservice.main.productCatalog#GetProduct(context.Context,*pb.GetProductRequest)",
+  "impacted_methods": [
+    "checkoutservice::checkoutservice.main.checkoutService#PlaceOrder(context.Context,*pb.PlaceOrderRequest)",
+    "checkoutservice::checkoutservice.main.checkoutService#prepOrderItems(context.Context,[]*pb.CartItem,string)",
+    "checkoutservice::checkoutservice.main.checkoutService#prepareOrderItemsAndShippingQuoteFromCart(context.Context,string,string,*pb.Address)",
+    "frontend::frontend.main.frontendServer#addToCartHandler(http.ResponseWriter,*http.Request)",
+    "frontend::frontend.main.frontendServer#getProduct(context.Context,string)",
+    "frontend::frontend.main.frontendServer#getProductByID(http.ResponseWriter,*http.Request)",
+    "frontend::frontend.main.frontendServer#getRecommendations(context.Context,string,[]string)",
+    "frontend::frontend.main.frontendServer#placeOrderHandler(http.ResponseWriter,*http.Request)",
+    "frontend::frontend.main.frontendServer#productHandler(http.ResponseWriter,*http.Request)",
+    "frontend::frontend.main.frontendServer#viewCartHandler(http.ResponseWriter,*http.Request)"
+  ],
+  "method_hop_depths": {
+    "checkoutservice::checkoutservice.main.checkoutService#prepOrderItems(context.Context,[]*pb.CartItem,string)": 1,
+    "frontend::frontend.main.frontendServer#getProduct(context.Context,string)": 1,
+    "checkoutservice::checkoutservice.main.checkoutService#prepareOrderItemsAndShippingQuoteFromCart(context.Context,string,string,*pb.Address)": 2,
+    "frontend::frontend.main.frontendServer#addToCartHandler(http.ResponseWriter,*http.Request)": 2,
+    "frontend::frontend.main.frontendServer#getProductByID(http.ResponseWriter,*http.Request)": 2,
+    "frontend::frontend.main.frontendServer#getRecommendations(context.Context,string,[]string)": 2,
+    "frontend::frontend.main.frontendServer#productHandler(http.ResponseWriter,*http.Request)": 2,
+    "frontend::frontend.main.frontendServer#viewCartHandler(http.ResponseWriter,*http.Request)": 2,
+    "checkoutservice::checkoutservice.main.checkoutService#PlaceOrder(context.Context,*pb.PlaceOrderRequest)": 3,
+    "frontend::frontend.main.frontendServer#placeOrderHandler(http.ResponseWriter,*http.Request)": 3
+  },
+  "impacted_apis": [
+    "checkoutservice::gRPC::RPC::hipstershop.CheckoutService/PlaceOrder",
+    "frontend::REST::GET::/cart",
+    "frontend::REST::GET::/product-meta/{ids}",
+    "frontend::REST::GET::/product/{id}",
+    "frontend::REST::POST::/cart",
+    "frontend::REST::POST::/cart/checkout"
+  ],
+  "impacted_services": [
+    "checkoutservice",
+    "frontend"
+  ],
+  "structurally_reachable_non_impacted_methods": []
+}

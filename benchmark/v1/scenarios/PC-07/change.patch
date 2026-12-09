@@ -1,0 +1,13 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/mapper/OwnerEntityMapper.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/mapper/OwnerEntityMapper.java
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/mapper/OwnerEntityMapper.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/mapper/OwnerEntityMapper.java
+@@ -11,6 +11,9 @@ public class OwnerEntityMapper implements Mapper<OwnerRequest, Owner> {
+     public Owner map(final Owner owner, final OwnerRequest request) {
+         owner.setAddress(request.address());
+         owner.setCity(request.city());
++        if (request.telephone() == null || !request.telephone().startsWith("+")) {
++            throw new IllegalArgumentException("Telephone must use E.164 + prefix");
++        }
+         owner.setTelephone(request.telephone());
+         owner.setFirstName(request.firstName());
+         owner.setLastName(request.lastName());

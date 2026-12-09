@@ -1,0 +1,18 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java
+@@ -76,10 +76,11 @@ class PetResource {
+     private Pet save(final Pet pet, final PetRequest petRequest) {
+ 
+         pet.setName(petRequest.name());
+-        pet.setBirthDate(petRequest.birthDate());
++        pet.setBirthDate(java.util.Objects.requireNonNull(petRequest.birthDate(), "birthDate is required"));
+ 
+-        petRepository.findPetTypeById(petRequest.typeId())
+-            .ifPresent(pet::setType);
++        PetType petType = petRepository.findPetTypeById(petRequest.typeId())
++            .orElseThrow(() -> new ResourceNotFoundException("PetType " + petRequest.typeId() + " not found"));
++        pet.setType(petType);
+ 
+         log.info("Saving pet {}", pet);
+         return petRepository.save(pet);

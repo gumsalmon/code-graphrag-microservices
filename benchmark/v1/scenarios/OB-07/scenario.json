@@ -1,0 +1,16 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "OB-07",
+  "system": "online-boutique",
+  "baseline_commit_sha": "38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
+  "split": "test",
+  "change_category": "breaking_response_schema",
+  "variant_family": "ob_listproducts_response_polyglot_wire_tag",
+  "max_structural_hop": 3,
+  "proto_rel_path": "protos/demo.proto",
+  "seed_id": "productcatalogservice::productcatalogservice.main.productCatalog#ListProducts(context.Context,*pb.Empty)",
+  "change_description": "Change Protobuf wire field tag of `ListProductsResponse.products` from `1` to `50` in `protos/demo.proto` and regenerate `productcatalogservice` while Go `frontend` and Python `recommendationservice` remain on wire tag `1`.",
+  "change_intent_query": "ListProducts gRPC method returning catalog product list in productcatalogservice",
+  "retrieval_query": "ListProducts ListProductsResponse products frontend getProducts homeHandler recommendationservice ListRecommendations getRecommendations",
+  "proposed_patch": "diff --git a/protos/demo.proto b/protos/demo.proto\n--- a/protos/demo.proto\n+++ b/protos/demo.proto\n@@ -87,7 +87,7 @@ message Product {\n }\n \n message ListProductsResponse {\n-    repeated Product products = 1;\n+    repeated Product products = 50;\n }\n \n message GetProductRequest {"
+}

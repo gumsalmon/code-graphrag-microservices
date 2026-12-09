@@ -1,0 +1,24 @@
+{
+  "schema": "code-graphrag-benchmark-label/1",
+  "case_id": "PC-08",
+  "system": "petclinic",
+  "split": "test",
+  "change_category": "behavioral_fallback",
+  "seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.PetResource#save(Pet,PetRequest)",
+  "impacted_methods": [
+    "customers-service::org.springframework.samples.petclinic.customers.web.PetResource#processCreationForm(PetRequest,int)",
+    "customers-service::org.springframework.samples.petclinic.customers.web.PetResource#processUpdateForm(PetRequest)"
+  ],
+  "method_hop_depths": {
+    "customers-service::org.springframework.samples.petclinic.customers.web.PetResource#processCreationForm(PetRequest,int)": 1,
+    "customers-service::org.springframework.samples.petclinic.customers.web.PetResource#processUpdateForm(PetRequest)": 1
+  },
+  "impacted_apis": [
+    "customers-service::REST::POST::/owners/{ownerId}/pets",
+    "customers-service::REST::PUT::/owners/*/pets/{petId}"
+  ],
+  "impacted_services": [
+    "customers-service"
+  ],
+  "structurally_reachable_non_impacted_methods": []
+}

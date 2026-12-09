@@ -1,0 +1,31 @@
+{
+  "schema": "code-graphrag-benchmark-label/1",
+  "case_id": "OB-06",
+  "system": "online-boutique",
+  "split": "test",
+  "change_category": "breaking_response_schema",
+  "seed_id": "shippingservice::shippingservice.main.server#GetQuote(context.Context,*pb.GetQuoteRequest)",
+  "impacted_methods": [
+    "checkoutservice::checkoutservice.main.checkoutService#PlaceOrder(context.Context,*pb.PlaceOrderRequest)",
+    "checkoutservice::checkoutservice.main.checkoutService#prepareOrderItemsAndShippingQuoteFromCart(context.Context,string,string,*pb.Address)",
+    "checkoutservice::checkoutservice.main.checkoutService#quoteShipping(context.Context,*pb.Address,[]*pb.CartItem)",
+    "frontend::frontend.main.frontendServer#getShippingQuote(context.Context,[]*pb.CartItem,string)",
+    "frontend::frontend.main.frontendServer#viewCartHandler(http.ResponseWriter,*http.Request)"
+  ],
+  "method_hop_depths": {
+    "checkoutservice::checkoutservice.main.checkoutService#quoteShipping(context.Context,*pb.Address,[]*pb.CartItem)": 1,
+    "frontend::frontend.main.frontendServer#getShippingQuote(context.Context,[]*pb.CartItem,string)": 1,
+    "checkoutservice::checkoutservice.main.checkoutService#prepareOrderItemsAndShippingQuoteFromCart(context.Context,string,string,*pb.Address)": 2,
+    "frontend::frontend.main.frontendServer#viewCartHandler(http.ResponseWriter,*http.Request)": 2,
+    "checkoutservice::checkoutservice.main.checkoutService#PlaceOrder(context.Context,*pb.PlaceOrderRequest)": 3
+  },
+  "impacted_apis": [
+    "checkoutservice::gRPC::RPC::hipstershop.CheckoutService/PlaceOrder",
+    "frontend::REST::GET::/cart"
+  ],
+  "impacted_services": [
+    "checkoutservice",
+    "frontend"
+  ],
+  "structurally_reachable_non_impacted_methods": []
+}

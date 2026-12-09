@@ -1,0 +1,19 @@
+{
+  "schema": "code-graphrag-benchmark-label/1",
+  "case_id": "OB-09",
+  "system": "online-boutique",
+  "split": "test",
+  "change_category": "non_breaking_negative",
+  "seed_id": "shippingservice::shippingservice.main#CreateQuoteFromCount(int)",
+  "impacted_methods": [],
+  "method_hop_depths": {},
+  "impacted_apis": [],
+  "impacted_services": [],
+  "structurally_reachable_non_impacted_methods": [
+    "checkoutservice::checkoutservice.main.checkoutService#prepareOrderItemsAndShippingQuoteFromCart(context.Context,string,string,*pb.Address)",
+    "checkoutservice::checkoutservice.main.checkoutService#quoteShipping(context.Context,*pb.Address,[]*pb.CartItem)",
+    "frontend::frontend.main.frontendServer#getShippingQuote(context.Context,[]*pb.CartItem,string)",
+    "frontend::frontend.main.frontendServer#viewCartHandler(http.ResponseWriter,*http.Request)",
+    "shippingservice::shippingservice.main.server#GetQuote(context.Context,*pb.GetQuoteRequest)"
+  ]
+}

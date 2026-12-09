@@ -1,0 +1,14 @@
+diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
++++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java
+@@ -65,7 +65,9 @@ class OwnerResource {
+      * Read single Owner
+      */
+     @GetMapping(value = "/{ownerId}")
+-    public Optional<Owner> findOwner(@PathVariable("ownerId") @Min(1) int ownerId) {
++    public Optional<Owner> findOwner(
++        @PathVariable("ownerId") @Min(1) int ownerId,
++        @RequestHeader("X-Client-Version") String clientVersion) {
+         return ownerRepository.findById(ownerId);
+     }
+ 

@@ -1,0 +1,16 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "OB-09",
+  "system": "online-boutique",
+  "baseline_commit_sha": "38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
+  "split": "test",
+  "change_category": "non_breaking_negative",
+  "variant_family": "ob_shipping_quote_helper_constant_refactor",
+  "max_structural_hop": 3,
+  "proto_rel_path": "protos/demo.proto",
+  "seed_id": "shippingservice::shippingservice.main#CreateQuoteFromCount(int)",
+  "change_description": "Extract literal `8.99` into a local constant `standardFlatShippingUSD = 8.99` inside `shippingservice` `CreateQuoteFromCount(int)` without changing any return value or contract.",
+  "change_intent_query": "CreateQuoteFromCount helper function calculating flat shipping quote from item count",
+  "retrieval_query": "CreateQuoteFromCount shippingservice GetQuote checkoutservice quoteShipping frontend getShippingQuote viewCartHandler",
+  "proposed_patch": "diff --git a/src/shippingservice/quote.go b/src/shippingservice/quote.go\n--- a/src/shippingservice/quote.go\n+++ b/src/shippingservice/quote.go\n@@ -32,10 +32,11 @@ func (q Quote) String() string {\n \n // CreateQuoteFromCount takes a number of items and returns a shipping quote.\n func CreateQuoteFromCount(count int) Quote {\n+\tconst standardFlatShippingUSD = 8.99\n \tif count == 0 {\n \t\treturn CreateQuoteFromFloat(0)\n \t}\n-\treturn CreateQuoteFromFloat(8.99)\n+\treturn CreateQuoteFromFloat(standardFlatShippingUSD)\n }\n \n // CreateQuoteFromFloat takes a price represented as a float and creates a Price struct."
+}

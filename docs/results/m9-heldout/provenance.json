@@ -1,0 +1,20 @@
+{
+  "schema": "code-graphrag-provenance/1",
+  "stage": "paper_artifacts_m9",
+  "run_id": "20261209T043752988Z-5cdcfa2b",
+  "created_utc": "2026-12-09T04:37:58.454495+00:00",
+  "git_head": "unknown",
+  "matplotlib_version": "3.10.1",
+  "numpy_version": "2.2.4",
+  "sources": {
+    "eval_run": "handoff-out/evaluation/20261209T042259080Z-f7403bee",
+    "cia_metrics_sha256": "ea369648a935897274662a9b6f6b4a4a77085fc10b0e2ffa5d53b087229db108",
+    "ragas_main_sha256": "f5db469e4a671ab90d2e2685747b267c560f77db12abc8a23325eeb31da0e5b0",
+    "ragas_llm_run": "handoff-out/evaluation/20261209T042321355Z-1c17e759",
+    "ragas_llm_sha256": "a62fe7045cb3e393f8e04290c8c96fe7d816c0faa50838027d04af2ede2b9efc",
+    "campaign_run": "handoff-out/campaign/20261209T035035142Z-039224cd",
+    "campaign_manifest_sha256": "baa5a0a30f3c63b936e65ab707f9b61c3db92109ac9a79bacad78d0dea082d35",
+    "graph_petclinic": "handoff-out/graph-petclinic/20261207T071041181Z-4aa3745b",
+    "graph_boutique": "handoff-out/graph-boutique/20261207T071014797Z-7c8e39ec"
+  }
+}

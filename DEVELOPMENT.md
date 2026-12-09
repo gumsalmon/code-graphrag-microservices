@@ -41,3 +41,7 @@ Các packet dưới đây giữ đặc tả bàn giao P01 ban đầu; trạng th
 - [Script tạo ZIP đầu vào đã lọc cho Phát](scripts/prepare_phat_p01_handoff.ps1)
 
 Không coi một task là hoàn thành chỉ vì AI tạo được code, JSON, ảnh Neo4j hoặc báo test pass. Kết quả phải thỏa Definition of Done và có bằng chứng tái lập được ghi trong task packet tương ứng.
+
+## Màn hình tích hợp kỹ thuật P02/P03 — 09/11
+
+[PetClinic Workbench](demo/petclinic-workbench/README.md) cho phép xem source/patch và bấm chạy mới parser → hai Neo4j → retrieval → context trong sandbox. Đây là output phương pháp cho nhóm phát triển, chưa LLM/prediction/scoring; không dùng trước source-first review. Bản mới local, không thay gói reviewer đã công bố.

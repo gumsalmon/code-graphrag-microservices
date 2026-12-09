@@ -1,0 +1,13 @@
+diff --git a/src/shippingservice/main.go b/src/shippingservice/main.go
+--- a/src/shippingservice/main.go
++++ b/src/shippingservice/main.go
+@@ -142,6 +142,9 @@ func (s *server) GetQuote(ctx context.Context, in *pb.GetQuoteRequest) (*pb.GetQ
+ func (s *server) ShipOrder(ctx context.Context, in *pb.ShipOrderRequest) (*pb.ShipOrderResponse, error) {
+ 	log.Info("[ShipOrder] received request")
+ 	defer log.Info("[ShipOrder] completed request")
++	if in.Address == nil || in.Address.Country != "US" {
++		return nil, status.Errorf(codes.InvalidArgument, "international shipping disabled; only US supported")
++	}
+ 	// 1. Create a Tracking ID
+ 	baseAddress := fmt.Sprintf("%s, %s, %s", in.Address.StreetAddress, in.Address.City, in.Address.State)
+ 	id := CreateTrackingId(baseAddress)

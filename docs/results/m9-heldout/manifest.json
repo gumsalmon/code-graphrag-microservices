@@ -1,0 +1,63 @@
+{
+  "schema": "code-graphrag-paper-artifacts/1",
+  "run_id": "20261209T043752988Z-5cdcfa2b",
+  "created_utc": "2026-12-09T04:37:58.332669+00:00",
+  "sources": {
+    "eval_run": "handoff-out/evaluation/20261209T042259080Z-f7403bee",
+    "cia_metrics_sha256": "ea369648a935897274662a9b6f6b4a4a77085fc10b0e2ffa5d53b087229db108",
+    "ragas_main_sha256": "f5db469e4a671ab90d2e2685747b267c560f77db12abc8a23325eeb31da0e5b0",
+    "ragas_llm_run": "handoff-out/evaluation/20261209T042321355Z-1c17e759",
+    "ragas_llm_sha256": "a62fe7045cb3e393f8e04290c8c96fe7d816c0faa50838027d04af2ede2b9efc",
+    "campaign_run": "handoff-out/campaign/20261209T035035142Z-039224cd",
+    "campaign_manifest_sha256": "baa5a0a30f3c63b936e65ab707f9b61c3db92109ac9a79bacad78d0dea082d35",
+    "graph_petclinic": "handoff-out/graph-petclinic/20261207T071041181Z-4aa3745b",
+    "graph_boutique": "handoff-out/graph-boutique/20261207T071014797Z-7c8e39ec"
+  },
+  "tables": {
+    "table1_system_graphs": {
+      "csv": "table1_system_graphs.csv",
+      "tex": "table1_system_graphs.tex"
+    },
+    "table2_main_comparison": {
+      "csv": "table2_main_comparison.csv",
+      "tex": "table2_main_comparison.tex"
+    },
+    "table3_ablation_and_significance": {
+      "csv": "table3_ablation_and_significance.csv",
+      "tex": "table3_ablation_and_significance.tex"
+    },
+    "table4_ragas_and_efficiency": {
+      "csv": "table4_ragas_and_efficiency.csv",
+      "tex": "table4_ragas_and_efficiency.tex"
+    },
+    "table5_by_category": {
+      "csv": "table5_by_category.csv",
+      "tex": "table5_by_category.tex"
+    }
+  },
+  "figures": {
+    "fig1_multilevel_f1_and_containment": {
+      "png": "fig1_multilevel_f1_and_containment.png",
+      "pdf": "fig1_multilevel_f1_and_containment.pdf"
+    },
+    "fig2_hop_recall_decay": {
+      "png": "fig2_hop_recall_decay.png",
+      "pdf": "fig2_hop_recall_decay.pdf"
+    },
+    "fig3_ablation_3axes": {
+      "png": "fig3_ablation_3axes.png",
+      "pdf": "fig3_ablation_3axes.pdf"
+    },
+    "fig4_system_and_ragas": {
+      "png": "fig4_system_and_ragas.png",
+      "pdf": "fig4_system_and_ragas.pdf"
+    }
+  },
+  "error_analysis": {
+    "report_md": "error_analysis_report.md",
+    "summary_json": "error_analysis_summary.json",
+    "total_validation_failures": 26,
+    "semantic_seed_exact_matches": 12,
+    "semantic_seed_total": 14
+  }
+}

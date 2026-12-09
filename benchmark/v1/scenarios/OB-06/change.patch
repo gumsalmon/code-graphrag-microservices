@@ -1,0 +1,12 @@
+diff --git a/protos/demo.proto b/protos/demo.proto
+--- a/protos/demo.proto
++++ b/protos/demo.proto
+@@ -115,7 +115,7 @@ message GetQuoteRequest {
+ }
+ 
+ message GetQuoteResponse {
+-    Money cost_usd = 1;
++    Money cost_usd = 10;
+ }
+ 
+ message ShipOrderRequest {

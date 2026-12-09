@@ -1,5 +1,16 @@
 # Code GraphRAG — phân tích tác động thay đổi trong microservices
 
+## Xem nhanh Tiến độ & Kết quả Thực nghiệm M1–M9 (09/12/2026)
+
+- **[Báo cáo tiến độ gửi giảng viên hướng dẫn (ngắn gọn, kèm biểu đồ)](docs/BAO_CAO_TIEN_DO_GUI_THAY.md)**
+- **[Tổng hợp 5 bảng số liệu (CSV/LaTeX), 4 biểu đồ & Phân tích lỗi M8–M9](docs/results/m9-heldout/README.md)**
+- **[Bộ Benchmark v1.0 — 18 kịch bản (PetClinic REST + Online Boutique gRPC)](benchmark/v1/PROTOCOL.md)** · **[Phiếu rà soát chéo 18 ca](docs/CHECKLIST_RA_SOAT_BENCHMARK_V1.md)**
+- **[Kế hoạch triển khai 4 tuần (M1–M12)](docs/KE_HOACH_THUC_HIEN.md)** · **[Quy tắc kỷ luật thực nghiệm (`AGENTS.md`)](AGENTS.md)**
+
+---
+
+## Hồ sơ review lịch sử PetClinic P01–P03 (05/11/2026)
+
 **[Bắt đầu review PetClinic P01–P03 tại đây](review/README.md).**
 
 Hướng dẫn có đầy đủ source, patch, raw requests/responses/logs, mục lục đọc trực tiếp trên GitHub, ZIP tải về, checksum và mẫu hồ sơ review. Không cần cài Docker, Neo4j hoặc có API key để đọc bằng chứng.
@@ -9,6 +20,8 @@ Dự án nghiên cứu cách kết hợp cấu trúc mã nguồn, đồ thị ph
 Reviewer bắt đầu bằng lượt 1: đọc source/patch, ghi nhận định, đối chiếu runtime và lưu notes/exposure/checkpoint. Phần đối chiếu nhãn lượt 2 được cung cấp sau bước này. Nhãn hiện chưa được nghiệm thu. [Quy trình đầy đủ](review/README.md).
 
 ## Phần dành cho phát triển và điều phối
+
+[Phạm vi demo PetClinic](docs/PETCLINIC_DEMO_SCOPE.v1.md) · [Mã nguồn upstream, SHA và lệnh tạo checkout sạch](data/MANIFEST.md)
 
 [Mã nguồn, tài liệu và bằng chứng kỹ thuật hiện hành](https://github.com/gumsalmon/code-graphrag-microservices/tree/codex/petclinic-review-20261105) được công bố ở nhánh review riêng. PR code cần được xem xét; việc cập nhật trang này không phải quyết định merge hoặc nghiệm thu nhãn.
 

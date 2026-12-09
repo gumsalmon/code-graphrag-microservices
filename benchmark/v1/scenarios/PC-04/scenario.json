@@ -1,0 +1,15 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "PC-04",
+  "system": "petclinic",
+  "baseline_commit_sha": "3858f9c630cf989bb6809a86edf47c2be78dc9f1",
+  "split": "test",
+  "change_category": "breaking_response_schema",
+  "variant_family": "pc_visits_response_field_rename",
+  "max_structural_hop": 2,
+  "seed_id": "visits-service::org.springframework.samples.petclinic.visits.web.VisitResource#read(List<Integer>)",
+  "change_description": "Rename the JSON response wrapper field in visits-service `VisitResource.Visits` record from `items` to `visitRecords` returned by GET /pets/visits.",
+  "change_intent_query": "read visits wrapper record returned by visits-service GET pets/visits",
+  "retrieval_query": "VisitResource read Visits items VisitsServiceClient getVisitsForPets ApiGatewayController addVisitsToOwner",
+  "proposed_patch": "diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java\n--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java\n+++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java\n@@ -76,7 +76,7 @@ class VisitResource {\n     }\n \n     record Visits(\n-        List<Visit> items\n+        List<Visit> visitRecords\n     ) {\n     }\n }"
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "PC-09",
+  "system": "petclinic",
+  "baseline_commit_sha": "3858f9c630cf989bb6809a86edf47c2be78dc9f1",
+  "split": "test",
+  "change_category": "non_breaking_negative",
+  "variant_family": "pc_customers_findowner_debug_log_only",
+  "max_structural_hop": 2,
+  "seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.OwnerResource#findOwner(int)",
+  "change_description": "Add a `log.debug(...)` trace line inside `OwnerResource#findOwner(int)` without altering inputs, HTTP status, JSON schema, or return semantics.",
+  "change_intent_query": "read single owner by ownerId in customers service OwnerResource",
+  "retrieval_query": "OwnerResource findOwner CustomersServiceClient getOwner ApiGatewayController getOwnerDetails",
+  "proposed_patch": "diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java\n--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java\n+++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java\n@@ -66,6 +66,7 @@ class OwnerResource {\n      */\n     @GetMapping(value = \"/{ownerId}\")\n     public Optional<Owner> findOwner(@PathVariable(\"ownerId\") @Min(1) int ownerId) {\n+        log.debug(\"Fetching owner {}\", ownerId);\n         return ownerRepository.findById(ownerId);\n     }"
+}

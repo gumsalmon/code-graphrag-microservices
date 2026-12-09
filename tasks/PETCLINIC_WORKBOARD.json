@@ -81,6 +81,19 @@
       "reported_by": "Huy forwarded P03 breaker-fix return ZIP/sidecar on 2026-11-05. Response addresses P03-T01 and matches receipt/input; no human final diff review, exact sent time/channel or new assignment inferred.",
       "acknowledgement_record": "tasks/P03_BREAKER_FIX_STATUS_2026-11-05.json",
       "forwarding_record": "tasks/DELIVERY_REPORTED_2026-11-02.md"
+    },
+    {
+      "task_id": "REVIEW-PACKET",
+      "reported_by": "Huy in conversation on 2026-11-09",
+      "forwarded": true,
+      "recipient_acknowledged": false,
+      "acknowledgement_record": null,
+      "exact_sent_time": null,
+      "eta": null,
+      "packet": "review/downloads/PETCLINIC_R1_SOURCE_FIRST_2026-11-05.zip",
+      "sha256": "f0e1876e34a4f56cbf012403276569802396d1ee1956da2dc4fcd584084b3b2d",
+      "delivery_record": "tasks/DELIVERY_REPORTED_2026-11-09.md",
+      "scope": "User reports teacher message; exact sent bytes and recipient reading not verified"
     }
   ],
   "tasks": [
@@ -384,7 +397,7 @@
     {
       "id": "VIEWER-E2E",
       "owner": "coordinator_ai",
-      "status": "waiting_dependency",
+      "status": "in_progress",
       "depends_on": [
         "P02-METHOD",
         "P03-METHOD",
@@ -400,9 +413,11 @@
         "tasks/P02_TECHNICAL_RETURN_STATUS_2026-11-02.json",
         "tasks/P02_REVIEWED_DERIVATIVES_STATUS_2026-11-02.json",
         "tasks/P03_TECHNICAL_RETURN_STATUS_2026-11-03.json",
-        "tasks/P03_BREAKER_FIX_STATUS_2026-11-05.json"
+        "tasks/P03_BREAKER_FIX_STATUS_2026-11-05.json",
+        "demo/petclinic-workbench/README.md",
+        "tasks/PETCLINIC_WORKBENCH_STATUS_2026-11-09.json"
       ],
-      "next_action": "P03 native artifacts now replayed on corrected parser; integrate saved native evidence/context with limitations visible. Prediction viewer still needs adopted shared output contract and valid prediction outputs; current graph reachability does not complete that part."
+      "next_action": "Live source-parser-fresh-Neo4j-retrieval-context UI now verified on P02/P03, including real browser execution and failure distinction. Full prediction viewer still needs adopted output/model scope and valid predictions; no impact or score fabricated."
     },
     {
       "id": "REVIEW-PACKET",
@@ -448,9 +463,10 @@
       "evidence": [
         "tasks/PETCLINIC_PRE_REVIEW_PLAN_2026-10-24.md",
         "PROJECT_CONTEXT.md",
-        "tasks/PETCLINIC_REVIEW_PACKAGE_STATUS_2026-11-05.json"
+        "tasks/PETCLINIC_REVIEW_PACKAGE_STATUS_2026-11-05.json",
+        "tasks/DELIVERY_REPORTED_2026-11-09.md"
       ],
-      "next_action": "R1 package now ready to forward manually. Confirm the actual independent reviewer and schedule when supplied; do not infer a new appointment or identity from package creation. No automated messages sent."
+      "next_action": "Huy reports messaging the teacher on 09/11; await real reviewer identity/acknowledgement/scope, without inferring appointment or schedule."
     },
     {
       "id": "BATCH-REVIEW",
@@ -498,7 +514,7 @@
         "tasks/GITHUB_PUBLICATION_2026-11-05.md",
         "tasks/GITHUB_PUBLICATION_STATUS_2026-11-05.json"
       ],
-      "next_action": "R1 is public on main and development evidence/code is in open PR #3; no self-merge. Await actual R1 notes/exposure/checkpoint before R2. Publication is not scientific completion."
+      "next_action": "05/11 R1/main and PR #3 code remain the published snapshot. The 09/11 workbench is local, not staged/committed/pushed. Preserve reviewer route and R2 condition."
     },
     {
       "id": "P04-OPEN",
@@ -659,6 +675,27 @@
         "pipeline/p03/STATIC_CONTEXT.md"
       ],
       "next_action": "Context preparation verified with 14 tests/checker and overflow/tamper guards. No model/token fairness or CIA effectiveness inference; retain record/nested ID/dataflow limits and coordinator prior exposure disclosure."
+    },
+    {
+      "id": "PETCLINIC-WORKBENCH",
+      "owner": "coordinator_ai",
+      "status": "verified_scoped",
+      "depends_on": [
+        "P02-METHOD",
+        "P03-METHOD"
+      ],
+      "input": "Checked D20 receipts and pinned public source/implementation/native evidence for P02/P03; cached images only",
+      "output": "Loopback technical UI and common runner linking real extraction, two fresh DBs, 1-3-hop retrieval and baseline-only context",
+      "done_when": "Native/source/receipt/hash guards pass; private owned Docker cleanup and evidence preservation audited; real browser run/download/desktop/mobile checked; no model/labels/scoring or reviewer-packet changes",
+      "evidence": [
+        "demo/petclinic-workbench/README.md",
+        "pipeline/petclinic-workbench/core.mjs",
+        "pipeline/petclinic-workbench/runner.mjs",
+        "scripts/check_petclinic_workbench.mjs",
+        "tasks/PETCLINIC_WORKBENCH_STATUS_2026-11-09.json",
+        "tasks/research/PETCLINIC_WORKBENCH_2026-11-09.md"
+      ],
+      "next_action": "Technical UI completed with 12 new/549 regression tests, 12 portable tests, nine browser checks and real P02/P03 fresh runs/audits. Full prediction E2E remains open; do not change labels or the published reviewer packet. New code remains local."
     }
   ]
 }

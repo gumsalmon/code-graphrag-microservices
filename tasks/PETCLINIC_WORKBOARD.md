@@ -1,5 +1,7 @@
 # Theo dõi PetClinic
 
+Cập nhật09/11: [live workbench P02/P03](../demo/petclinic-workbench/README.md) đã kiểm thực từ UI đến parser/hai Neo4j/retrieval/context; 549 Node tests/12 portable tests/chín browser checks đạt. [Status](PETCLINIC_WORKBENCH_STATUS_2026-11-09.json) và [báo cáo](research/PETCLINIC_WORKBENCH_2026-11-09.md). Huy báo đã nhắn thầy; chưa reviewer notes/decision. Mốc kỹ thuật riêng verified_scoped, VIEWER-E2E dự đoán còn in_progress; không model/scoring/accepted/P04 hoặc sửa gói review. Bản mới local chưa push.
+
 Công bố GitHub 05/11 đã kiểm remote: R1 trên main; code/bằng chứng ở PR #3, chưa merge. CODE-RELEASE verified_scoped cho công bố, không nghiệm thu nghiên cứu. [Status công bố](GITHUB_PUBLICATION_STATUS_2026-11-05.json) thay các dòng chưa có quyền push lịch sử; R2 giữ riêng, reviewer/notes/accepted vẫn chưa.
 
 Mới nhất05/11: [hai ZIP review đã lắp/kiểm](research/PETCLINIC_REVIEW_PACKAGES_2026-11-05.md), [status](PETCLINIC_REVIEW_PACKAGE_STATUS_2026-11-05.json), [cách gửi R1 trước](petclinic-review-release/COORDINATION_2026-11-05.md). REVIEW-PACKET verified_scoped mức assembly; chưa gửi/nhận việc/notes/accepted. R2 giữ riêng tới sau checkpointR1 thật, không dùng synthetic fixture làm review. ACK Hiển không bắt buộc; không model/scoring/push.

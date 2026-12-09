@@ -1,0 +1,9 @@
+Ablation Axis,Configuration,Records,Valid Rate,Method Micro F1,Method Macro F1,API Micro F1,Service Micro F1,Hop-3 Rec,Containment Spec.,Paired p (Method vs B5-h3)
+Depth,B5: Code-GraphRAG (1-hop),14,0.714,0.489,0.493,0.563,0.720,0.000,1.000,0.0254
+Depth,B5: Code-GraphRAG (2-hop),14,0.786,0.786,0.730,0.765,0.857,0.000,1.000,0.6367
+Depth (Ref),"B5: Code-GraphRAG (3-hop, R=3)",42,0.810,0.901,0.780,0.917,0.911,0.944,0.923,ref
+Representation,B5: Topology-Only (3-hop),14,0.643,0.759,0.607,0.789,0.786,0.833,0.846,0.1250
+Seed (Vector),"B4: Vector-RAG (Known-Seed, R=3)",42,0.929,0.679,0.689,0.700,0.957,0.000,0.897,0.2754
+Seed (Vector),B4: Vector-RAG (Semantic-Seed),14,1.000,0.642,0.675,0.718,0.875,0.000,0.923,0.4082
+Seed (GraphRAG),"B5: Code-GraphRAG (Semantic-Seed, 3-hop)",14,0.786,0.885,0.771,0.895,0.857,0.833,1.000,0.9141
+Baseline (Graph),"B1: Graph-Only (Semantic-Seed, 3-hop)",14,1.000,0.816,0.673,0.870,0.800,1.000,0.154,0.2344

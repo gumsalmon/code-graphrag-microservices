@@ -1,0 +1,16 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "OB-08",
+  "system": "online-boutique",
+  "baseline_commit_sha": "38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
+  "split": "test",
+  "change_category": "behavioral_fallback",
+  "variant_family": "ob_recommendation_require_non_empty_product_ids",
+  "max_structural_hop": 2,
+  "proto_rel_path": "protos/demo.proto",
+  "seed_id": "recommendationservice::recommendationservice.recommendation_server.RecommendationService#ListRecommendations(self,request,context)",
+  "change_description": "Require non-empty `request.product_ids` inside Python `RecommendationService.ListRecommendations`, aborting with `grpc.StatusCode.INVALID_ARGUMENT` when `product_ids` is empty.",
+  "change_intent_query": "ListRecommendations gRPC handler sampling recommended products in Python recommendationservice",
+  "retrieval_query": "RecommendationService ListRecommendations product_ids frontend getRecommendations productHandler viewCartHandler placeOrderHandler",
+  "proposed_patch": "diff --git a/src/recommendationservice/recommendation_server.py b/src/recommendationservice/recommendation_server.py\n--- a/src/recommendationservice/recommendation_server.py\n+++ b/src/recommendationservice/recommendation_server.py\n@@ -68,6 +68,8 @@ def initStackdriverProfiling():\n \n class RecommendationService(demo_pb2_grpc.RecommendationServiceServicer):\n     def ListRecommendations(self, request, context):\n+        if not request.product_ids:\n+            context.abort(grpc.StatusCode.INVALID_ARGUMENT, 'at least one product_id is required')\n         max_responses = 5\n         # fetch list of products from product catalog stub\n         cat_response = product_catalog_stub.ListProducts(demo_pb2.Empty())"
+}

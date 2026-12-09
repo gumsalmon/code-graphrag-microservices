@@ -1,0 +1,12 @@
+diff --git a/src/emailservice/email_server.py b/src/emailservice/email_server.py
+--- a/src/emailservice/email_server.py
++++ b/src/emailservice/email_server.py
+@@ -107,6 +107,8 @@ class EmailService(BaseEmailService):
+ 
+ class DummyEmailService(BaseEmailService):
+   def SendOrderConfirmation(self, request, context):
++    if not request.email.endswith('@verified.example'):
++      context.abort(grpc.StatusCode.INVALID_ARGUMENT, 'email domain verification required')
+     logger.info('A request to send order confirmation email to {} has been received.'.format(request.email))
+     return demo_pb2.Empty()
+ 

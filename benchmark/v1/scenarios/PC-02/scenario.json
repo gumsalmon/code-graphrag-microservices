@@ -1,0 +1,15 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "PC-02",
+  "system": "petclinic",
+  "baseline_commit_sha": "3858f9c630cf989bb6809a86edf47c2be78dc9f1",
+  "split": "dev",
+  "change_category": "non_breaking_negative",
+  "variant_family": "pc_visits_optional_query_param",
+  "max_structural_hop": 2,
+  "seed_id": "visits-service::org.springframework.samples.petclinic.visits.web.VisitResource#read(List<Integer>)",
+  "change_description": "Add an optional query parameter `sortOrder` (`required = false`, `defaultValue = \"asc\"`) to visits-service GET /pets/visits that only logs the parameter and preserves baseline behavior when omitted.",
+  "change_intent_query": "read visits list by petId query parameter in visits service controller",
+  "retrieval_query": "GET /pets/visits VisitResource read petId VisitsServiceClient getVisitsForPets ApiGatewayController",
+  "proposed_patch": "diff --git a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java\n--- a/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java\n+++ b/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java\n@@ -70,7 +70,10 @@ class VisitResource {\n     }\n \n     @GetMapping(\"pets/visits\")\n-    public Visits read(@RequestParam(\"petId\") List<Integer> petIds) {\n+    public Visits read(\n+        @RequestParam(\"petId\") List<Integer> petIds,\n+        @RequestParam(value = \"sortOrder\", required = false, defaultValue = \"asc\") String sortOrder) {\n+        log.debug(\"Reading visits with sortOrder={}\", sortOrder);\n         final List<Visit> byPetIdIn = visitRepository.findByPetIdIn(petIds);\n         return new Visits(byPetIdIn);\n     }"
+}

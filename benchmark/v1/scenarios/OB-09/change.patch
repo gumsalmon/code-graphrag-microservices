@@ -1,0 +1,16 @@
+diff --git a/src/shippingservice/quote.go b/src/shippingservice/quote.go
+--- a/src/shippingservice/quote.go
++++ b/src/shippingservice/quote.go
+@@ -32,10 +32,11 @@ func (q Quote) String() string {
+ 
+ // CreateQuoteFromCount takes a number of items and returns a shipping quote.
+ func CreateQuoteFromCount(count int) Quote {
++	const standardFlatShippingUSD = 8.99
+ 	if count == 0 {
+ 		return CreateQuoteFromFloat(0)
+ 	}
+-	return CreateQuoteFromFloat(8.99)
++	return CreateQuoteFromFloat(standardFlatShippingUSD)
+ }
+ 
+ // CreateQuoteFromFloat takes a price represented as a float and creates a Price struct.

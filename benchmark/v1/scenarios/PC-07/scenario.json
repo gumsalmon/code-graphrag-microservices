@@ -1,0 +1,15 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "PC-07",
+  "system": "petclinic",
+  "baseline_commit_sha": "3858f9c630cf989bb6809a86edf47c2be78dc9f1",
+  "split": "test",
+  "change_category": "breaking_input",
+  "variant_family": "pc_customers_mapper_e164_phone_check",
+  "max_structural_hop": 1,
+  "seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.mapper.OwnerEntityMapper#map(Owner,OwnerRequest)",
+  "change_description": "Enforce E.164 `+` prefix validation on `request.telephone()` inside `OwnerEntityMapper#map`, throwing `IllegalArgumentException` for standard numeric-only telephone strings.",
+  "change_intent_query": "OwnerEntityMapper map OwnerRequest fields onto Owner entity",
+  "retrieval_query": "OwnerEntityMapper map OwnerResource createOwner updateOwner OwnerRequest telephone",
+  "proposed_patch": "diff --git a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/mapper/OwnerEntityMapper.java b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/mapper/OwnerEntityMapper.java\n--- a/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/mapper/OwnerEntityMapper.java\n+++ b/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/mapper/OwnerEntityMapper.java\n@@ -11,6 +11,9 @@ public class OwnerEntityMapper implements Mapper<OwnerRequest, Owner> {\n     public Owner map(final Owner owner, final OwnerRequest request) {\n         owner.setAddress(request.address());\n         owner.setCity(request.city());\n+        if (request.telephone() == null || !request.telephone().startsWith(\"+\")) {\n+            throw new IllegalArgumentException(\"Telephone must use E.164 + prefix\");\n+        }\n         owner.setTelephone(request.telephone());\n         owner.setFirstName(request.firstName());\n         owner.setLastName(request.lastName());"
+}

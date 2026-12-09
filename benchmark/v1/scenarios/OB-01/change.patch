@@ -1,0 +1,12 @@
+diff --git a/protos/demo.proto b/protos/demo.proto
+--- a/protos/demo.proto
++++ b/protos/demo.proto
+@@ -91,7 +91,7 @@ message ListProductsResponse {
+ }
+ 
+ message GetProductRequest {
+-    string id = 1;
++    string id = 99;
+ }
+ 
+ message SearchProductsRequest {

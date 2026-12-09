@@ -1,0 +1,38 @@
+{
+  "schema": "code-graphrag-benchmark-label/1",
+  "case_id": "OB-07",
+  "system": "online-boutique",
+  "split": "test",
+  "change_category": "breaking_response_schema",
+  "seed_id": "productcatalogservice::productcatalogservice.main.productCatalog#ListProducts(context.Context,*pb.Empty)",
+  "impacted_methods": [
+    "frontend::frontend.main.frontendServer#getProducts(context.Context)",
+    "frontend::frontend.main.frontendServer#getRecommendations(context.Context,string,[]string)",
+    "frontend::frontend.main.frontendServer#homeHandler(http.ResponseWriter,*http.Request)",
+    "frontend::frontend.main.frontendServer#placeOrderHandler(http.ResponseWriter,*http.Request)",
+    "frontend::frontend.main.frontendServer#productHandler(http.ResponseWriter,*http.Request)",
+    "frontend::frontend.main.frontendServer#viewCartHandler(http.ResponseWriter,*http.Request)",
+    "recommendationservice::recommendationservice.recommendation_server.RecommendationService#ListRecommendations(self,request,context)"
+  ],
+  "method_hop_depths": {
+    "frontend::frontend.main.frontendServer#getProducts(context.Context)": 1,
+    "recommendationservice::recommendationservice.recommendation_server.RecommendationService#ListRecommendations(self,request,context)": 1,
+    "frontend::frontend.main.frontendServer#homeHandler(http.ResponseWriter,*http.Request)": 2,
+    "frontend::frontend.main.frontendServer#getRecommendations(context.Context,string,[]string)": 2,
+    "frontend::frontend.main.frontendServer#placeOrderHandler(http.ResponseWriter,*http.Request)": 3,
+    "frontend::frontend.main.frontendServer#productHandler(http.ResponseWriter,*http.Request)": 3,
+    "frontend::frontend.main.frontendServer#viewCartHandler(http.ResponseWriter,*http.Request)": 3
+  },
+  "impacted_apis": [
+    "frontend::REST::GET::/",
+    "frontend::REST::GET::/cart",
+    "frontend::REST::GET::/product/{id}",
+    "frontend::REST::POST::/cart/checkout",
+    "recommendationservice::gRPC::RPC::hipstershop.RecommendationService/ListRecommendations"
+  ],
+  "impacted_services": [
+    "frontend",
+    "recommendationservice"
+  ],
+  "structurally_reachable_non_impacted_methods": []
+}

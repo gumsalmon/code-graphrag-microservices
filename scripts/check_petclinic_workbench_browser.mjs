@@ -1,0 +1,57 @@
+// Browser QA on real saved evidence, one synthetic UI refusal, and one real fresh run.
+import {createRequire} from 'node:module';
+import {homedir} from 'node:os';
+import {resolve} from 'node:path';
+import {mkdir,readFile} from 'node:fs/promises';
+import {randomUUID} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {createWorkbenchServer} from '../demo/petclinic-workbench/server.mjs';
+import {ROOT,hash} from '../pipeline/petclinic-workbench/core.mjs';
+import {audit} from './check_petclinic_workbench.mjs';
+import {write,seal} from './run_p02_f03.mjs';
+const require=createRequire(import.meta.url);
+const{chromium}=require(resolve(homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
+const directory=resolve(ROOT,'handoff-out/petclinic-workbench-browser',new Date().toISOString().replace(/[-:.]/g,'')+'-'+randomUUID().slice(0,8));
+await mkdir(directory,{recursive:true});console.log('Browser QA: '+directory);
+const server=createWorkbenchServer({allowRun:true});await new Promise(done=>server.listen(0,'127.0.0.1',done));
+const url='http://127.0.0.1:'+server.address().port,errors=[],external=[],checks=[];let browser,failure,liveAudit;
+try{
+ browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+ const context=await browser.newContext({viewport:{width:1440,height:1100},acceptDownloads:true,serviceWorkers:'block'});
+ await context.route('**/*',route=>{if(!route.request().url().startsWith(url+'/')){external.push(route.request().url());return route.abort();}return route.continue();});
+ const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url);await page.getByRole('status').filter({hasText:'Đang xem bằng chứng đã lưu ngày'}).waitFor();
+ assert.match(await page.locator('#mode').innerText(),/ĐÃ LƯU/);assert.equal(await page.locator('#stats .stat strong').first().innerText(),'9');checks.push('P02 saved evidence and accurate mode/count');
+ await page.locator('#case').selectOption('P03');await page.waitForFunction(()=>document.getElementById('case-label').textContent.startsWith('P03'));
+ await page.locator('#depth').selectOption('3');const baselineContext=await page.locator('#context-text').innerText();
+ await page.locator('#snapshot').selectOption('mutated');assert.equal(await page.locator('#context-text').innerText(),baselineContext);checks.push('Mutated inspection never changes prediction context to mutated source');
+ await page.locator('#snapshot').selectOption('baseline');await page.locator('#graph .node').first().click();assert.ok((await page.locator('#source').innerText()).length>50);
+ const saved=await page.evaluate(async()=>await(await fetch('/api/cases/P03')).json());
+ for(const edge of await page.locator('#graph .arrow').evaluateAll(nodes=>nodes.map(n=>({source:n.dataset.source,target:n.dataset.target}))))assert.ok(saved.snapshots.baseline.edges.some(e=>e.source_id===edge.source&&e.target_id===edge.target));
+ checks.push('Graph arrows correspond to actual witness edges and source selection works');
+ await page.screenshot({path:resolve(directory,'desktop-recorded.png'),fullPage:true});
+ await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ await page.screenshot({path:resolve(directory,'mobile-recorded.png'),fullPage:true});checks.push('390px mobile layout without document overflow');
+ await page.setViewportSize({width:1440,height:1100});
+ const waitDownload=page.waitForEvent('download');await page.locator('#download').click();const download=await waitDownload;await download.saveAs(resolve(directory,'saved-presentation.json'));
+ const downloaded=JSON.parse(await readFile(resolve(directory,'saved-presentation.json'),'utf8'));assert.equal(downloaded.mode,'recorded');assert.equal(downloaded.model.calls,0);checks.push('Downloaded presentation retains recorded/no-model provenance');
+ await page.route('**/api/runs',route=>route.fulfill({status:403,contentType:'application/json',body:JSON.stringify({error:'synthetic browser refusal fixture'})}));
+ await page.locator('#run').click();await page.getByRole('status').filter({hasText:'Lượt mới thất bại:'}).waitFor();assert.match(await page.locator('#mode').innerText(),/ĐÃ LƯU/);assert.match(await page.locator('#status').innerText(),/giữ kết quả trước đó/);
+ await page.unroute('**/api/runs');checks.push('Synthetic HTTP refusal does not become a fresh success or hide retained prior result');
+ console.log('Browser click starts real P03 parser/Neo4j/context run');
+ await page.locator('#run').click();await page.waitForFunction(()=>document.getElementById('case').disabled);
+ await page.screenshot({path:resolve(directory,'desktop-running.png'),fullPage:true});
+ await page.getByRole('status').filter({hasText:'Lượt mới hoàn tất:'}).waitFor({timeout:180000});assert.match(await page.locator('#mode').innerText(),/CHẠY MỚI/);
+ const downloadFresh=page.waitForEvent('download');await page.locator('#download').click();await(await downloadFresh).saveAs(resolve(directory,'fresh-presentation.json'));
+ const fresh=JSON.parse(await readFile(resolve(directory,'fresh-presentation.json'),'utf8'));assert.equal(fresh.mode,'fresh');assert.equal(fresh.case_id,'P03');assert.equal(fresh.model.calls,0);assert.ok(fresh.manifest_sha256);
+ liveAudit=await audit(resolve(ROOT,'handoff-out/petclinic-workbench',fresh.run_id),fresh.manifest_sha256);await write(directory,'LIVE_RUN_AUDIT.json',liveAudit);
+ checks.push('Browser POST/poll completed a real source-parser-fresh-Neo4j-retrieval-context run and independent audit');
+ assert.equal(await page.locator('#steps li.complete').count(),5);assert.equal(await page.locator('#steps li.running').count(),0);
+ await page.screenshot({path:resolve(directory,'desktop-fresh.png'),fullPage:true});
+ await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await page.screenshot({path:resolve(directory,'mobile-fresh.png'),fullPage:true});checks.push('Fresh completion, five phase states and mobile layout verified');
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);checks.push('No browser page errors or external HTTP requests');
+ await write(directory,'RESULT.json',{status:'passed',checks,synthetic_UI_refusal_not_runtime_measurement:true,real_browser_runs:1,live_run:liveAudit,model_calls:0,labels_read:false,browser_errors:errors,external_requests:external});
+}catch(error){failure=error;await write(directory,'FAILURE.json',{error:error.message,checks,browser_errors:errors,external_requests:external});}
+finally{if(browser)await browser.close();await server.closeWorkbench();await seal(directory);}
+if(failure)throw Error(failure.message+'; retained '+directory);
+console.log(JSON.stringify({directory,manifest_sha256:hash(await readFile(resolve(directory,'SHA256SUMS.txt'))),checks:checks.length,live_run:liveAudit.manifest_sha256},null,2));

@@ -1,0 +1,16 @@
+{
+  "schema": "code-graphrag-benchmark-scenario/1",
+  "case_id": "OB-03",
+  "system": "online-boutique",
+  "baseline_commit_sha": "38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
+  "split": "test",
+  "change_category": "behavioral_fallback",
+  "variant_family": "ob_email_error_contained_by_checkout",
+  "max_structural_hop": 3,
+  "proto_rel_path": "protos/demo.proto",
+  "seed_id": "emailservice::emailservice.email_server.DummyEmailService#SendOrderConfirmation(self,request,context)",
+  "change_description": "Update Python `DummyEmailService.SendOrderConfirmation` to abort with `grpc.StatusCode.INVALID_ARGUMENT` whenever `request.email` does not end with `@verified.example`.",
+  "change_intent_query": "SendOrderConfirmation gRPC handler in Python emailservice",
+  "retrieval_query": "EmailService SendOrderConfirmation DummyEmailService checkoutservice sendOrderConfirmation PlaceOrder frontend placeOrderHandler",
+  "proposed_patch": "diff --git a/src/emailservice/email_server.py b/src/emailservice/email_server.py\n--- a/src/emailservice/email_server.py\n+++ b/src/emailservice/email_server.py\n@@ -107,6 +107,8 @@ class EmailService(BaseEmailService):\n \n class DummyEmailService(BaseEmailService):\n   def SendOrderConfirmation(self, request, context):\n+    if not request.email.endswith('@verified.example'):\n+      context.abort(grpc.StatusCode.INVALID_ARGUMENT, 'email domain verification required')\n     logger.info('A request to send order confirmation email to {} has been received.'.format(request.email))\n     return demo_pb2.Empty()"
+}

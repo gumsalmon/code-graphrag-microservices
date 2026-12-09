@@ -1,0 +1,22 @@
+{
+  "schema": "code-graphrag-benchmark-label/1",
+  "case_id": "OB-03",
+  "system": "online-boutique",
+  "split": "test",
+  "change_category": "behavioral_fallback",
+  "seed_id": "emailservice::emailservice.email_server.DummyEmailService#SendOrderConfirmation(self,request,context)",
+  "impacted_methods": [
+    "checkoutservice::checkoutservice.main.checkoutService#sendOrderConfirmation(context.Context,string,*pb.OrderResult)"
+  ],
+  "method_hop_depths": {
+    "checkoutservice::checkoutservice.main.checkoutService#sendOrderConfirmation(context.Context,string,*pb.OrderResult)": 1
+  },
+  "impacted_apis": [],
+  "impacted_services": [
+    "checkoutservice"
+  ],
+  "structurally_reachable_non_impacted_methods": [
+    "checkoutservice::checkoutservice.main.checkoutService#PlaceOrder(context.Context,*pb.PlaceOrderRequest)",
+    "frontend::frontend.main.frontendServer#placeOrderHandler(http.ResponseWriter,*http.Request)"
+  ]
+}

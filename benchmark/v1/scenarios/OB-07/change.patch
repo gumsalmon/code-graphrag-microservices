@@ -1,0 +1,12 @@
+diff --git a/protos/demo.proto b/protos/demo.proto
+--- a/protos/demo.proto
++++ b/protos/demo.proto
+@@ -87,7 +87,7 @@ message Product {
+ }
+ 
+ message ListProductsResponse {
+-    repeated Product products = 1;
++    repeated Product products = 50;
+ }
+ 
+ message GetProductRequest {

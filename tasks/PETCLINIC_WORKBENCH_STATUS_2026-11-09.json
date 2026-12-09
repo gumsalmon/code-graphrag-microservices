@@ -1,0 +1,166 @@
+{
+  "schema": "petclinic-live-workbench-status/1",
+  "record_date": "2026-11-09",
+  "status": "technical_live_workbench_verified_no_llm",
+  "user_quote": "oke tôi đã gửi tin nhắn cho thầy rồi, giờ trong lúc chờ thầy với anh duyệt thì hãy làm tiếp việc trong lúc đó nhé",
+  "scope": "Continue D20-scoped integration after checked case receipts, with local UI; no new scientific gate or publication approval inferred",
+  "code_base_commit": "7027268bcabbcbb9562d75564bc2e04be4245690",
+  "guide": "demo/petclinic-workbench/README.md",
+  "development_cases": 2,
+  "actual_fresh_runs": 3,
+  "actual_fresh_neo4j_instances": 6,
+  "P02": {
+    "run": "handoff-out/petclinic-workbench/20261109t104501072z-3735a51e",
+    "case_id": "P02",
+    "manifest_sha256": "1991d41e1529f13cdb0f336577d8b11dee3243447358447252ace14e6c753f2c",
+    "verified_files": 182,
+    "groups": [
+      {
+        "snapshot": "baseline",
+        "native_methods": 9,
+        "database_nodes": 18,
+        "relationships": 18,
+        "reverse_candidates": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "snapshot": "mutated",
+        "native_methods": 9,
+        "database_nodes": 18,
+        "relationships": 18,
+        "reverse_candidates": [
+          1,
+          2,
+          2
+        ]
+      }
+    ],
+    "context_previews": 7,
+    "cleanup_complete": true,
+    "labels_read": false,
+    "model_calls": 0,
+    "official_scoring": false
+  },
+  "P03": {
+    "run": "handoff-out/petclinic-workbench/20261109t104848428z-d8e2d024",
+    "case_id": "P03",
+    "manifest_sha256": "a146710f204117e4000163a41b5362ed5d19c196c63ee672da022c5b42abfb4b",
+    "verified_files": 192,
+    "groups": [
+      {
+        "snapshot": "baseline",
+        "native_methods": 35,
+        "database_nodes": 48,
+        "relationships": 49,
+        "reverse_candidates": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "snapshot": "mutated",
+        "native_methods": 35,
+        "database_nodes": 48,
+        "relationships": 49,
+        "reverse_candidates": [
+          1,
+          2,
+          2
+        ]
+      }
+    ],
+    "context_previews": 7,
+    "cleanup_complete": true,
+    "labels_read": false,
+    "model_calls": 0,
+    "official_scoring": false
+  },
+  "initial_P03_run_retained": {
+    "run": "handoff-out/petclinic-workbench/20261109t104032065z-11fb1c33",
+    "manifest_sha256": "f0353925e783a18fb3171ceb76c8109d8216d8313a4de25197e653aebbba8c91",
+    "note": "Initial P03 chain before adding the P02 empty-DB wrapper; code copies retained in its manifest"
+  },
+  "browser_QA": {
+    "directory": "handoff-out/petclinic-workbench-browser/20261109T104847154Z-0471235b",
+    "manifest_sha256": "1679ef3c37c056a3b5b01610007e8fbef8d8494190742336ac76238467a238c4",
+    "checks": 9,
+    "real_P03_runs": 1,
+    "synthetic_HTTP_refusal_declared": true,
+    "page_errors": 0,
+    "external_requests": 0,
+    "desktop_mobile_screenshots_viewed_by_coordinator_AI": true
+  },
+  "unit_tests": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "negative_audit_probes": {
+    "extra_member_refused": true,
+    "modified_graph_bytes_refused": true,
+    "synthetic_copies_not_runtime_results": true
+  },
+  "prior_publication_preserved": {
+    "payload_bindings": 1094,
+    "R1_zip_sha256": "f0e1876e34a4f56cbf012403276569802396d1ee1956da2dc4fcd584084b3b2d",
+    "R2_released": false
+  },
+  "final_audit_directory": "handoff-out/petclinic-workbench-qa-20261109",
+  "labels_read_by_integration": false,
+  "labels_or_accepted_status_modified": false,
+  "annotator_or_reviewer_notes_received": false,
+  "model_calls": 0,
+  "embedding_inference": false,
+  "official_scoring": false,
+  "shared_draft_contract_adopted": false,
+  "new_downloads": false,
+  "HTTP_application_runtime_rerun": false,
+  "P04_opened": false,
+  "git_stage_commit_push_performed": false,
+  "review_GitHub_updated": false,
+  "remaining": [
+    "Full LLM/Vector RAG comparison and Method/API/Service prediction output",
+    "Official evaluation design/token budget/test lock and human label acceptance",
+    "Record accessor/nested IDs/serialization/dataflow and unsupported breaker coverage",
+    "Public hosting and independent runtime replay on a second physical machine"
+  ],
+  "regression_Node_tests": {
+    "passed": 549,
+    "failed": 0,
+    "skipped": 0,
+    "includes_new_12_tests": true
+  },
+  "portable_snapshot": {
+    "path": "handoff-out/petclinic-workbench-portability-20261109/workspace",
+    "git_archive_base": "7027268bcabbcbb9562d75564bc2e04be4245690",
+    "new_code_exact_copies_added": true,
+    "local_ignored_history_copied": false,
+    "new_unit_tests_passed": 12,
+    "second_physical_machine_tested": false,
+    "Docker_runtime_rerun_in_portable_snapshot": false
+  },
+  "final_audit_seal": {
+    "manifest_sha256": "519b4fe5b1472b6304b10627f92bba6cbd7047bf99ae3c0a5a7711f61a76a81d",
+    "listed_files": 30,
+    "verified": true,
+    "authoring_snapshot_code_files": 12,
+    "mutable_overlays_excluded_from_authoring_identity_to_avoid_circular_seal": true
+  },
+  "security_scan": {
+    "authoring_and_actual_run_browser_files": 597,
+    "audit_files": 29,
+    "unresolved_flags": 0,
+    "scope": "Bounded pattern/structure screening, not proof of absence of arbitrary private data"
+  },
+  "local_server": {
+    "url": "http://127.0.0.1:8790",
+    "pid": 11124,
+    "metadata": "handoff-out/petclinic-workbench-local-20261109/SERVER.json",
+    "loopback_only": true,
+    "allow_run": true
+  }
+}

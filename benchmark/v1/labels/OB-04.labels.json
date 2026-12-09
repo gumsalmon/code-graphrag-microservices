@@ -1,0 +1,27 @@
+{
+  "schema": "code-graphrag-benchmark-label/1",
+  "case_id": "OB-04",
+  "system": "online-boutique",
+  "split": "test",
+  "change_category": "breaking_input",
+  "seed_id": "shippingservice::shippingservice.main.server#ShipOrder(context.Context,*pb.ShipOrderRequest)",
+  "impacted_methods": [
+    "checkoutservice::checkoutservice.main.checkoutService#PlaceOrder(context.Context,*pb.PlaceOrderRequest)",
+    "checkoutservice::checkoutservice.main.checkoutService#shipOrder(context.Context,*pb.Address,[]*pb.CartItem)",
+    "frontend::frontend.main.frontendServer#placeOrderHandler(http.ResponseWriter,*http.Request)"
+  ],
+  "method_hop_depths": {
+    "checkoutservice::checkoutservice.main.checkoutService#shipOrder(context.Context,*pb.Address,[]*pb.CartItem)": 1,
+    "checkoutservice::checkoutservice.main.checkoutService#PlaceOrder(context.Context,*pb.PlaceOrderRequest)": 2,
+    "frontend::frontend.main.frontendServer#placeOrderHandler(http.ResponseWriter,*http.Request)": 3
+  },
+  "impacted_apis": [
+    "checkoutservice::gRPC::RPC::hipstershop.CheckoutService/PlaceOrder",
+    "frontend::REST::POST::/cart/checkout"
+  ],
+  "impacted_services": [
+    "checkoutservice",
+    "frontend"
+  ],
+  "structurally_reachable_non_impacted_methods": []
+}

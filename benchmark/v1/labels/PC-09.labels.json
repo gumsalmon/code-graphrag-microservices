@@ -1,0 +1,16 @@
+{
+  "schema": "code-graphrag-benchmark-label/1",
+  "case_id": "PC-09",
+  "system": "petclinic",
+  "split": "test",
+  "change_category": "non_breaking_negative",
+  "seed_id": "customers-service::org.springframework.samples.petclinic.customers.web.OwnerResource#findOwner(int)",
+  "impacted_methods": [],
+  "method_hop_depths": {},
+  "impacted_apis": [],
+  "impacted_services": [],
+  "structurally_reachable_non_impacted_methods": [
+    "api-gateway::org.springframework.samples.petclinic.api.application.CustomersServiceClient#getOwner(int)",
+    "api-gateway::org.springframework.samples.petclinic.api.boundary.web.ApiGatewayController#getOwnerDetails(int)"
+  ]
+}
