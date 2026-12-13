@@ -1,16 +1,309 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PetClinic · Technical Workbench</title><link rel="stylesheet" href="app.css"></head>
-<body><main>
-<header><div><p class="eyebrow">CODE GRAPHRAG / DEVELOPMENT</p><h1>Thấy rõ từng bước xử lý.</h1><p class="intro">Từ thay đổi mã nguồn đến đồ thị, đường phụ thuộc và context. Dữ liệu thật, có nguồn để đối chiếu.</p></div><span id="mode" class="badge">Đang tải…</span></header>
-<aside class="scope">Bộ kiểm kỹ thuật dành cho nhóm phát triển. Đường phụ thuộc chưa phải dự đoán tác động. Reviewer bắt đầu từ gói source-first trên GitHub trước khi xem màn hình này.</aside>
-<section class="toolbar" aria-label="Điều khiển ca"><label>Tình huống<select id="case"><option value="P02">P02 · Tham số tùy chọn</option><option value="P03">P03 · Đổi response</option></select></label><div><button id="run" class="primary" disabled>Chạy kiểm tra mới</button><button id="saved">Xem bản đã lưu</button><button id="download" disabled>Tải hồ sơ hiển thị</button></div></section>
-<p id="status" role="status" aria-live="polite">Đang kiểm bằng chứng đã công bố…</p>
-<ol id="steps" class="steps" aria-label="Các bước xử lý"><li data-stage="input">01 <strong>Source / patch</strong><small>Input đã chốt</small></li><li data-stage="parser">02 <strong>Parser</strong><small>Cấu trúc mã</small></li><li data-stage="neo4j">03 <strong>Neo4j</strong><small>Import và parity</small></li><li data-stage="retrieval">04 <strong>Truy xuất</strong><small>1–3 hop</small></li><li data-stage="context">05 <strong>Context</strong><small>Baseline + patch</small></li></ol>
-<section class="case-heading"><div><p id="case-label" class="eyebrow"></p><h2 id="case-title">Đang tải dữ liệu</h2><p id="change"></p></div><label>Snapshot<select id="snapshot"><option value="baseline">Baseline</option><option value="mutated">Mutated · kiểm kỹ thuật</option></select></label></section>
-<section id="stats" class="stats" aria-label="Thông tin snapshot"></section>
-<div class="two-column"><section class="panel"><div class="section-title"><h2>Đường phụ thuộc</h2><label>Độ sâu<select id="depth"><option value="1">1 hop</option><option value="2" selected>2 hop</option><option value="3">3 hop</option></select></label></div><p class="hint">Mũi tên caller → callee. Truy ngược từ seed để tìm bên sử dụng. Chọn một method để xem source.</p><div id="graph" class="graph"></div><p id="path-count" class="hint"></p><details><summary>Cạnh, assumptions và unresolved</summary><pre id="edges"></pre></details></section>
-<section class="panel"><div class="section-title"><h2>Mã nguồn</h2><span id="source-span" class="badge"></span></div><label class="full">File<select id="source-file"></select></label><p id="source-name" class="mono"></p><pre id="source" class="source" tabindex="0"></pre></section></div>
-<div class="two-column"><section class="panel"><h2>Thay đổi dự kiến</h2><p class="hint">Giữ nguyên patch đã chốt; không gợi ý sửa chữa từ nhãn.</p><pre id="patch" class="source"></pre></section><section class="panel"><div class="section-title"><h2>Context để phân tích</h2><select id="context"><option value="lexical">Lexical · BM25</option><option value="graph-h1">Graph · 1 hop</option><option value="graph-h2">Graph · 2 hop</option><option value="graph-h3">Graph · 3 hop</option><option value="combined-h1">Kết hợp · 1 hop</option><option value="combined-h2" selected>Kết hợp · 2 hop</option><option value="combined-h3">Kết hợp · 3 hop</option></select></div><p class="hint">Luôn dùng baseline + proposed patch, kể cả khi đang xem mutated. BM25 là truy xuất từ khóa; chưa chạy vector embedding.</p><p id="context-summary"></p><pre id="context-text" class="source"></pre></section></div>
-<section class="panel"><h2>Phần đã kiểm và phần còn mở</h2><p><span class="badge amber">LLM: chưa chạy</span> Chưa tạo dự đoán CIA, điểm F1/Ragas hoặc quyết định nhãn.</p><ul id="limits"></ul><details><summary>Danh sách toàn bộ Method nodes</summary><div id="inventory" class="inventory"></div></details><details><summary>Provenance và tiến trình thực</summary><pre id="provenance"></pre><pre id="events"></pre></details></section>
-<footer>PetClinic P02/P03 · Development / feasibility · Nhãn vẫn pending_review</footer>
-</main><script src="app.js"></script></body></html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Code GraphRAG · Microservices Change Impact Workbench</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<nav class="topnav" aria-label="Điều hướng chính">
+  <div class="topnav-inner">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-title">Code GraphRAG</span>
+      <span class="brand-sub">Microservices CIA Workbench</span>
+    </div>
+    <div class="nav-tabs" role="tablist" aria-label="Chế độ hiển thị">
+      <button type="button" class="nav-tab is-active" data-view="all" role="tab" aria-selected="true">Toàn bộ</button>
+      <button type="button" class="nav-tab" data-view="explorer" role="tab" aria-selected="false">Khám phá 18 ca (B1/B4/B5)</button>
+      <button type="button" class="nav-tab" data-view="charts" role="tab" aria-selected="false">Biểu đồ &amp; Bảng M9</button>
+      <button type="button" class="nav-tab" data-view="legacy" role="tab" aria-selected="false">Sandbox P02/P03</button>
+    </div>
+    <span id="u-provenance-pill" class="badge">Đang tải dữ liệu M8–M9…</span>
+  </div>
+</nav>
+
+<main>
+  <!-- ====================================================================== -->
+  <!-- SECTION A: EXECUTIVE OVERVIEW & M8-M9 REAL KPIs                        -->
+  <!-- ====================================================================== -->
+  <section id="sec-overview" class="u-section" data-section="overview">
+    <div class="u-hero">
+      <div class="u-hero-copy">
+        <p class="eyebrow">CODE GRAPHRAG · HELD-OUT BENCHMARK V1.0 · REST &amp; GRPC</p>
+        <h1 class="u-hero-title">Phân tích Tác động Thay đổi Đa dịch vụ (1–3 Hop)</h1>
+        <p class="intro">Trực quan hóa dữ liệu thực nghiệm thật từ chiến dịch M8–M9 trên hai hệ thống microservice khác ngôn ngữ và giao thức (<strong>Spring PetClinic</strong> Java/REST &amp; <strong>Online Boutique</strong> Go+Python/gRPC), với mô hình <code>gemini-3.5-flash-lite</code>, trần ngữ cảnh công bằng 10.000 token và kiểm toán 773/773 khớp tuyệt đối.</p>
+      </div>
+      <div class="u-hero-meta" id="u-hero-meta"></div>
+    </div>
+
+    <div id="u-overview-error" class="scope u-alert-error is-hidden" aria-live="polite"></div>
+    <div id="u-kpis" class="kpi-grid" aria-label="Chỉ số thực nghiệm chính M8–M9"></div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION B: INTERACTIVE 18-CASE EXPLORER & B1/B4/B5 COMPARATOR          -->
+  <!-- ====================================================================== -->
+  <section id="sec-explorer" class="u-section" data-section="explorer">
+    <div class="u-section-head">
+      <div>
+        <p class="eyebrow">TRÌNH KHÁM PHÁ 18 KỊCH BẢN (4 DEV + 14 HELD-OUT TEST)</p>
+        <h2>So sánh Trực tiếp B1 (Graph-Only) · B4 (Vector-RAG) · B5 (Code-GraphRAG)</h2>
+      </div>
+      <div class="u-head-actions">
+        <label class="u-toggle">
+          <input type="checkbox" id="u-show-gt" checked>
+          <span>Đối chiếu Ground Truth (TP/FP/FN)</span>
+        </label>
+        <button type="button" id="u-download-case" disabled>Tải JSON ca này</button>
+      </div>
+    </div>
+
+    <div class="panel u-filter-bar" aria-label="Bộ lọc kịch bản và cấu hình so sánh">
+      <div class="u-filter-grid">
+        <label>Hệ thống
+          <select id="u-filter-sys">
+            <option value="all">Tất cả hệ thống (18 ca)</option>
+            <option value="online-boutique">Online Boutique · Go+Python gRPC (9)</option>
+            <option value="petclinic">Spring PetClinic · Java REST (9)</option>
+          </select>
+        </label>
+        <label>Phân tập (Split)
+          <select id="u-filter-split">
+            <option value="all">Tất cả (14 test + 4 dev)</option>
+            <option value="test">Held-out Test · M8 chính thức (14)</option>
+            <option value="dev">Dev Calibration (4)</option>
+          </select>
+        </label>
+        <label>Loại thay đổi
+          <select id="u-filter-cat">
+            <option value="all">Tất cả nhóm thay đổi</option>
+            <option value="breaking_input">breaking_input</option>
+            <option value="breaking_response_schema">breaking_response_schema</option>
+            <option value="behavioral_fallback">behavioral_fallback</option>
+            <option value="non_breaking_negative">non_breaking_negative</option>
+          </select>
+        </label>
+        <label class="u-filter-case">Kịch bản kiểm thử
+          <select id="u-case"></select>
+        </label>
+      </div>
+
+      <div class="u-preset-row">
+        <label>Góc nhìn so sánh (3 cột)
+          <select id="u-preset">
+            <option value="main">So sánh chính: B1 (Graph-Only) vs B4 (Vector-RAG) vs B5 (Code-GraphRAG, 3-hop)</option>
+            <option value="depth">Ablation Độ sâu: B5 (1-hop) vs B5 (2-hop) vs B5 (3-hop)</option>
+            <option value="repr">Ablation Biểu diễn: B1 (Graph-Only) vs B5 (Topology-Only) vs B5 (Full Code-GraphRAG)</option>
+            <option value="semantic">End-to-End Semantic-Seed: B1 (sem) vs B4 (sem) vs B5 (sem)</option>
+          </select>
+        </label>
+        <label id="u-rep-wrap">Lượt lặp (Repetition)
+          <select id="u-rep">
+            <option value="1">Rep 1</option>
+            <option value="2">Rep 2</option>
+            <option value="3">Rep 3</option>
+          </select>
+        </label>
+        <div class="u-level-group">
+          <span class="u-field-label">Cấp độ hiển thị</span>
+          <div id="u-level-tabs" class="seg-control" role="tablist" aria-label="Cấp độ tác động">
+            <button type="button" class="seg-btn is-active" data-level="method" role="tab" aria-selected="true">Method</button>
+            <button type="button" class="seg-btn" data-level="api" role="tab" aria-selected="false">API</button>
+            <button type="button" class="seg-btn" data-level="service" role="tab" aria-selected="false">Service</button>
+            <button type="button" class="seg-btn" data-level="all" role="tab" aria-selected="false">Cả 3 cấp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="u-case-status" class="u-inline-status" aria-live="polite">Đang nạp kịch bản…</div>
+
+    <div id="u-case-banner" class="panel u-case-banner"></div>
+    <div id="u-seed-banner" class="panel u-seed-banner is-hidden"></div>
+
+    <div class="two-column u-explorer-split">
+      <section class="panel">
+        <div class="section-title">
+          <h3>Đồ thị Đường phụ thuộc (1–3 Hop Witness Graph)</h3>
+          <span id="u-graph-meta" class="badge"></span>
+        </div>
+        <p class="hint">Mũi tên hướng <code>caller → callee</code> truy ngược từ hàm seed. Nhấp vào bất kỳ nút phương thức nào để xem mã nguồn gốc (baseline) tương ứng ở khung bên phải.</p>
+        <div id="u-graph" class="u-graph"></div>
+        <div class="u-quick-evidence">
+          <button type="button" class="mini-btn" id="u-btn-patch">Xem Patch (E_PATCH)</button>
+          <button type="button" class="mini-btn" id="u-btn-contract">Xem Hợp đồng Đồ thị (E_GRAPH_CONTRACT)</button>
+          <button type="button" class="mini-btn" id="u-btn-notes">Xem Ghi chú thẩm định (evidence_notes.md)</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h3 id="u-viewer-title">Bằng chứng Mã nguồn &amp; Patch</h3>
+          <span id="u-viewer-badge" class="badge"></span>
+        </div>
+        <div class="seg-control u-viewer-tabs" id="u-viewer-tabs" role="tablist">
+          <button type="button" class="seg-btn is-active" data-vtab="patch" role="tab" aria-selected="true">Patch thay đổi</button>
+          <button type="button" class="seg-btn" data-vtab="snippet" role="tab" aria-selected="false">Mã nguồn Node</button>
+          <button type="button" class="seg-btn" data-vtab="contract" role="tab" aria-selected="false">Hợp đồng Đồ thị</button>
+          <button type="button" class="seg-btn" data-vtab="notes" role="tab" aria-selected="false">Ghi chú GT</button>
+        </div>
+        <p id="u-viewer-file" class="mono u-viewer-file"></p>
+        <div id="u-viewer-body" class="u-viewer-body" tabindex="0"></div>
+      </section>
+    </div>
+
+    <div id="u-compare" class="u-grid-3" aria-label="So sánh 3 phương pháp"></div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION C: PUBLICATION FIGURES & AUDITED TABLES (M9)                   -->
+  <!-- ====================================================================== -->
+  <section id="sec-charts" class="u-section" data-section="charts">
+    <div class="u-section-head">
+      <div>
+        <p class="eyebrow">SẢN PHẨM CÔNG BỐ ĐÃ KIỂM TOÁN (M9 · 773/773 KHỚP SỐ LIỆU)</p>
+        <h2>4 Biểu đồ 300 DPI &amp; 5 Bảng Kết quả Chính thức</h2>
+      </div>
+      <span id="u-m9-badge" class="badge"></span>
+    </div>
+
+    <div id="u-charts" class="chart-grid" aria-label="Biểu đồ thực nghiệm M9"></div>
+
+    <div class="panel u-tables-panel">
+      <div class="u-tables-head">
+        <h3>Bảng số liệu đối chiếu &amp; Phân tích lỗi</h3>
+        <div id="u-table-tabs" class="seg-control seg-wrap" role="tablist" aria-label="Chọn bảng kết quả"></div>
+      </div>
+      <p id="u-table-caption" class="hint"></p>
+      <div id="u-table-container" class="table-wrap"></div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION D: LEGACY PETCLINIC P02/P03 TECHNICAL WORKBENCH (05/11)        -->
+  <!-- Preserves 100% of original DOM IDs, labels, ARIA & sandbox workflow    -->
+  <!-- ====================================================================== -->
+  <section id="sec-legacy" class="u-section legacy-section" data-section="legacy">
+    <div class="legacy-divider">
+      <span class="eyebrow">CÔNG CỤ KIỂM KỸ THUẬT SANDBOX · BẢN GỐC 05/11 (PETCLINIC P02 / P03)</span>
+    </div>
+    <header>
+      <div>
+        <p class="eyebrow">CODE GRAPHRAG / DEVELOPMENT</p>
+        <h1>Thấy rõ từng bước xử lý.</h1>
+        <p class="intro">Từ thay đổi mã nguồn đến đồ thị, đường phụ thuộc và context. Dữ liệu thật, có nguồn để đối chiếu.</p>
+      </div>
+      <span id="mode" class="badge">Đang tải…</span>
+    </header>
+    <aside class="scope">Bộ kiểm kỹ thuật dành cho nhóm phát triển. Đường phụ thuộc chưa phải dự đoán tác động. Reviewer bắt đầu từ gói source-first trên GitHub trước khi xem màn hình này.</aside>
+    <section class="toolbar" aria-label="Điều khiển ca">
+      <label>Tình huống
+        <select id="case">
+          <option value="P02">P02 · Tham số tùy chọn</option>
+          <option value="P03">P03 · Đổi response</option>
+        </select>
+      </label>
+      <div>
+        <button id="run" class="primary" disabled>Chạy kiểm tra mới</button>
+        <button id="saved">Xem bản đã lưu</button>
+        <button id="download" disabled>Tải hồ sơ hiển thị</button>
+      </div>
+    </section>
+    <p id="status" role="status" aria-live="polite">Đang kiểm bằng chứng đã công bố…</p>
+    <ol id="steps" class="steps" aria-label="Các bước xử lý">
+      <li data-stage="input">01 <strong>Source / patch</strong><small>Input đã chốt</small></li>
+      <li data-stage="parser">02 <strong>Parser</strong><small>Cấu trúc mã</small></li>
+      <li data-stage="neo4j">03 <strong>Neo4j</strong><small>Import và parity</small></li>
+      <li data-stage="retrieval">04 <strong>Truy xuất</strong><small>1–3 hop</small></li>
+      <li data-stage="context">05 <strong>Context</strong><small>Baseline + patch</small></li>
+    </ol>
+    <section class="case-heading">
+      <div>
+        <p id="case-label" class="eyebrow"></p>
+        <h2 id="case-title">Đang tải dữ liệu</h2>
+        <p id="change"></p>
+      </div>
+      <label>Snapshot
+        <select id="snapshot">
+          <option value="baseline">Baseline</option>
+          <option value="mutated">Mutated · kiểm kỹ thuật</option>
+        </select>
+      </label>
+    </section>
+    <section id="stats" class="stats" aria-label="Thông tin snapshot"></section>
+    <div class="two-column">
+      <section class="panel">
+        <div class="section-title">
+          <h2>Đường phụ thuộc</h2>
+          <label>Độ sâu
+            <select id="depth">
+              <option value="1">1 hop</option>
+              <option value="2" selected>2 hop</option>
+              <option value="3">3 hop</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint">Mũi tên caller → callee. Truy ngược từ seed để tìm bên sử dụng. Chọn một method để xem source.</p>
+        <div id="graph" class="graph"></div>
+        <p id="path-count" class="hint"></p>
+        <details><summary>Cạnh, assumptions và unresolved</summary><pre id="edges"></pre></details>
+      </section>
+      <section class="panel">
+        <div class="section-title">
+          <h2>Mã nguồn</h2>
+          <span id="source-span" class="badge"></span>
+        </div>
+        <label class="full">File<select id="source-file"></select></label>
+        <p id="source-name" class="mono"></p>
+        <pre id="source" class="source" tabindex="0"></pre>
+      </section>
+    </div>
+    <div class="two-column">
+      <section class="panel">
+        <h2>Thay đổi dự kiến</h2>
+        <p class="hint">Giữ nguyên patch đã chốt; không gợi ý sửa chữa từ nhãn.</p>
+        <pre id="patch" class="source"></pre>
+      </section>
+      <section class="panel">
+        <div class="section-title">
+          <h2>Context để phân tích</h2>
+          <select id="context">
+            <option value="lexical">Lexical · BM25</option>
+            <option value="graph-h1">Graph · 1 hop</option>
+            <option value="graph-h2">Graph · 2 hop</option>
+            <option value="graph-h3">Graph · 3 hop</option>
+            <option value="combined-h1">Kết hợp · 1 hop</option>
+            <option value="combined-h2" selected>Kết hợp · 2 hop</option>
+            <option value="combined-h3">Kết hợp · 3 hop</option>
+          </select>
+        </div>
+        <p class="hint">Luôn dùng baseline + proposed patch, kể cả khi đang xem mutated. BM25 là truy xuất từ khóa; chưa chạy vector embedding.</p>
+        <p id="context-summary"></p>
+        <pre id="context-text" class="source"></pre>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>Phần đã kiểm và phần còn mở</h2>
+      <p><span class="badge amber">LLM: chưa chạy</span> Chưa tạo dự đoán CIA, điểm F1/Ragas hoặc quyết định nhãn.</p>
+      <ul id="limits"></ul>
+      <details><summary>Danh sách toàn bộ Method nodes</summary><div id="inventory" class="inventory"></div></details>
+      <details><summary>Provenance và tiến trình thực</summary><pre id="provenance"></pre><pre id="events"></pre></details>
+    </section>
+    <footer>Code GraphRAG Microservices · M1–M9 Held-Out Benchmark &amp; PetClinic P02/P03 Sandbox</footer>
+  </section>
+</main>
+
+<dialog id="u-lightbox" class="lightbox" aria-label="Xem phóng to biểu đồ">
+  <div class="lightbox-head">
+    <strong id="u-lightbox-title">Biểu đồ</strong>
+    <button type="button" id="u-lightbox-close">Đóng</button>
+  </div>
+  <img id="u-lightbox-img" alt="Biểu đồ thực nghiệm phóng to">
+  <p id="u-lightbox-caption" class="hint"></p>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

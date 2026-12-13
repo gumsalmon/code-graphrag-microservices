@@ -5,10 +5,11 @@ import {fileURLToPath} from 'node:url';
 import {randomUUID,timingSafeEqual} from 'node:crypto';
 import {CASES,recordedView} from '../../pipeline/petclinic-workbench/core.mjs';
 import {runTechnical} from '../../pipeline/petclinic-workbench/runner.mjs';
+import {ALLOWED_CHARTS,loadUnifiedCase,loadUnifiedOverview} from '../../pipeline/petclinic-workbench/unified_results.mjs';
 const ASSETS=new Map([['/',['index.html','text/html']],['/index.html',['index.html','text/html']],['/app.js',['app.js','text/javascript']],['/app.css',['app.css','text/css']]]);
 const HERE=dirname(fileURLToPath(import.meta.url));
 const sameToken=(left,right)=>typeof left==='string'&&Buffer.byteLength(left)===Buffer.byteLength(right)&&timingSafeEqual(Buffer.from(left),Buffer.from(right));
-export function createWorkbenchServer({allowRun=false,run=runTechnical,load=recordedView}={}){
+export function createWorkbenchServer({allowRun=false,run=runTechnical,load=recordedView,unifiedOverview=loadUnifiedOverview,unifiedCase=loadUnifiedCase}={}){
  const token=randomUUID(),jobs=new Map();let active=null,closing=false;
  const server=http.createServer(async(req,res)=>{
   const send=(status,value)=>{const bytes=Buffer.from(typeof value==='string'?value:JSON.stringify(value));res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Content-Length':bytes.length});res.end(req.method==='HEAD'?undefined:bytes);};
@@ -24,6 +25,11 @@ export function createWorkbenchServer({allowRun=false,run=runTechnical,load=reco
    if(req.method==='GET'&&url.pathname==='/api/bootstrap')return send(200,{cases:Object.entries(CASES).map(([id,c])=>({id,title:c.title})),run_enabled:allowRun,request_token:token});
    const selected=/^\/api\/cases\/(P02|P03)$/.exec(url.pathname);
    if(req.method==='GET'&&selected)return send(200,await load(selected[1]));
+   if(['GET','HEAD'].includes(req.method)&&url.pathname==='/api/unified/overview')return send(200,await unifiedOverview());
+   const unifiedCaseMatch=/^\/api\/unified\/cases\/((?:PC|OB)-0[1-9])$/.exec(url.pathname);
+   if(['GET','HEAD'].includes(req.method)&&unifiedCaseMatch){const item=await unifiedCase(unifiedCaseMatch[1]);return item?send(200,item):send(404,{error:'Unified case not found'});}
+   const chartMatch=/^\/api\/unified\/charts\/([a-z0-9_]+\.png)$/.exec(url.pathname);
+   if(['GET','HEAD'].includes(req.method)&&chartMatch&&ALLOWED_CHARTS.has(chartMatch[1])){const bytes=await readFile(ALLOWED_CHARTS.get(chartMatch[1]));res.writeHead(200,{'Content-Type':'image/png','Content-Length':bytes.length});res.end(req.method==='HEAD'?undefined:bytes);return;}
    if(req.method==='POST'&&url.pathname==='/api/runs'){
     if(!allowRun||closing)return send(403,{error:'Server is read-only or closing'});
     if(!sameToken(req.headers['x-workbench-token'],token))return send(403,{error:'Request token required'});

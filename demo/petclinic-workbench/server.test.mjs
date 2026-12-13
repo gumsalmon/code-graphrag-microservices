@@ -33,3 +33,45 @@ test('only one run is active; progress/completion and failures remain distinct',
   }
  }finally{if(finish)finish();await server.closeWorkbench();}
 });
+test('unified M8-M9 endpoints serve verified overview, 18 cases, allowlisted PNG charts, and block invalid paths',async()=>{
+ const{server,url}=await listen({load:async id=>({case_id:id,synthetic:true})});
+ try{
+  const ovRes=await fetch(url+'/api/unified/overview');
+  assert.equal(ovRes.status,200);
+  const ov=await ovRes.json();
+  assert.equal(ov.schema,'code-graphrag-workbench-overview/1');
+  assert.equal(ov.cases.length,18);
+  assert.equal(ov.charts.length,4);
+  assert.ok(ov.tables.table2_main_comparison.rows.length>=9);
+
+  const ob7Res=await fetch(url+'/api/unified/cases/OB-07');
+  assert.equal(ob7Res.status,200);
+  const ob7=await ob7Res.json();
+  assert.equal(ob7.case_id,'OB-07');
+  assert.equal(ob7.system,'online-boutique');
+  assert.ok(ob7.proposed_patch.length>20);
+  assert.equal(ob7.ground_truth.impacted_methods.length,7);
+
+  const pc6Res=await fetch(url+'/api/unified/cases/PC-06');
+  assert.equal(pc6Res.status,200);
+  const pc6=await pc6Res.json();
+  assert.equal(pc6.case_id,'PC-06');
+  assert.equal(pc6.system,'petclinic');
+
+  const pngRes=await fetch(url+'/api/unified/charts/fig1_multilevel_f1_and_containment.png');
+  assert.equal(pngRes.status,200);
+  assert.equal(pngRes.headers.get('content-type'),'image/png');
+  const pngBytes=new Uint8Array(await pngRes.arrayBuffer());
+  assert.deepEqual([...pngBytes.slice(0,4)],[0x89,0x50,0x4e,0x47]);
+
+  const headPng=await fetch(url+'/api/unified/charts/fig2_hop_recall_decay.png',{method:'HEAD'});
+  assert.equal(headPng.status,200);
+  assert.equal(await headPng.text(),'');
+  assert.ok(Number(headPng.headers.get('content-length'))>1000);
+
+  for(const bad of ['/api/unified/cases/XX-99','/api/unified/cases/PC-10','/api/unified/cases/../PC-01','/api/unified/charts/evil.png','/api/unified/charts/../../AGENTS.md']){
+   assert.equal((await fetch(url+bad)).status,404,'expected 404 for '+bad);
+  }
+  assert.equal((await fetch(url+'/api/unified/overview',{method:'POST',body:'{}'})).status,405);
+ }finally{await server.closeWorkbench();}
+});

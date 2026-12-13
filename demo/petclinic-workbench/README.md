@@ -1,18 +1,32 @@
-# PetClinic — màn hình chạy kiểm kỹ thuật
+# Code GraphRAG — Microservices Change Impact Workbench
 
-Một màn hình cho P02/P03: xem source/patch, chạy mới parser → hai Neo4j → retrieval 1/2/3 hop → bảy context previews. Phân biệt bằng chứng đã lưu với kết quả lượt chạy mới. **Chưa gọi LLM, sinh prediction CIA hoặc chấm điểm.**
+Giao diện web trực quan phục vụ trình diễn hội đồng, rà soát cùng giảng viên hướng dẫn và kiểm kỹ thuật cục bộ. Toàn bộ số liệu đều đọc trực tiếp từ dữ liệu thực nghiệm đã khóa và kiểm toán (`docs/results/m9-heldout/`, `benchmark/v1/`, và thư mục `handoff-out/` cục bộ nếu có) — **không dùng dữ liệu giả lập hay số liệu cứng**.
 
-Đây là output phương pháp cho nhóm phát triển sau checkpoint D20. Reviewer dùng gói source-first riêng trước khi xem màn hình này. Giữ nguyên nhãn, scope, receipt và các artifacts cũ; không áp hợp đồng output nháp.
+Màn hình gồm 4 phần (chuyển nhanh bằng thanh điều hướng phía trên):
+1. **Tổng quan M8–M9**: Chỉ số KPI chính trên hai hệ thống **Spring PetClinic** (Java/REST) và **Online Boutique** (Go+Python/gRPC), độ sâu 1–3 hop, Containment Specificity, Ragas LLM-Judge và định vị Semantic-Seed.
+2. **Trình khám phá 18 kịch bản (`PC-01..09`, `OB-01..09`)**: Lọc theo hệ thống / phân tập (`test`/`dev`) / loại thay đổi, xem diff `change.patch` tô màu, nhấp nút trên đồ thị đường phụ thuộc 1–3 hop để mở đúng mã nguồn gốc (baseline), và so sánh trực tiếp 3 cột **B1 (Graph-Only) · B4 (Vector-RAG) · B5 (Code-GraphRAG)** cùng các cấu hình Ablation (`hop=1/2/3`, `Topology-Only`, `Semantic-Seed`), bật/tắt đối chiếu Ground Truth (TP/FP/FN), trích dẫn nguyên văn và lỗi validator.
+3. **Biểu đồ & Bảng công bố M9**: 4 biểu đồ 300 DPI (nhấp để phóng to) và toàn bộ 5 bảng số liệu chuẩn + bảng phân tích lỗi 26/154 + bảng Semantic-Seed 12/14.
+4. **Sandbox kiểm kỹ thuật PetClinic P02/P03 (Bản gốc 05/11)**: Giữ nguyên toàn bộ luồng parser → hai Neo4j → retrieval 1/2/3 hop → bảy context previews (chưa gọi LLM) cùng các bài test bảo mật và Browser QA cũ.
 
 ## Mở màn hình
 
 Từ gốc repository, với Node.js 24+:
 
 ```powershell
+# Chế độ chỉ xem (không cần Docker — mở đủ 18 ca, biểu đồ M9 và bằng chứng đã lưu):
+node demo/petclinic-workbench/server.mjs
+
+# Chế độ cho phép chạy lại sandbox P02/P03 bằng Docker:
 node demo/petclinic-workbench/server.mjs --allow-run
 ```
 
-Mở **http://127.0.0.1:8790**. Nếu port đang dùng, thêm `--port 8791`. Bỏ `--allow-run` để chỉ xem bằng chứng đã công bố, không cần Docker. Server chỉ lắng nghe loopback; không tự mở trình duyệt hoặc nhận đường dẫn/lệnh tùy ý từ web.
+Mở **http://127.0.0.1:8790**. Nếu port đang dùng, thêm `--port 8791`. Server chỉ lắng nghe loopback (`127.0.0.1`), áp dụng CSP nghiêm ngặt, kiểm tra Host/Origin/Token và danh sách route/ảnh allowlist cố định.
+
+---
+
+## Chi tiết phần Sandbox PetClinic P02/P03 (Bản gốc 05/11)
+
+Một màn hình cho P02/P03: xem source/patch, chạy mới parser → hai Neo4j → retrieval 1/2/3 hop → bảy context previews. Phân biệt bằng chứng đã lưu với kết quả lượt chạy mới. **Chưa gọi LLM, sinh prediction CIA hoặc chấm điểm.**
 
 1. Chọn P02 hoặc P03. Lần đầu màn hình đọc bộ bằng chứng đã công bố ngày 05/11, có kiểm manifest/hash và source binding.
 2. Chọn snapshot và số hop, bấm Method để xem source đúng dòng. Mỗi mũi tên đều thuộc witness path; node thiếu hoặc không nằm trên đường đi không thành negative.
