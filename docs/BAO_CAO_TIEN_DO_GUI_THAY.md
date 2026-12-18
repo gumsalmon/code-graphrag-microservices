@@ -80,7 +80,7 @@ Nhóm xin báo cáo thẳng các hạn chế hiện có để thầy góp ý tr�
 2. **Tỷ lệ bị loại do lỗi định dạng trích dẫn ở Code-GraphRAG còn cao (8/42 lượt chính, 26/154 lượt toàn bộ):** Lỗi phổ biến nhất là LLM tự đổi ký tự `tab` của mã Go thành dấu cách khi trích từ bản vá (9/26 lỗi), và trường hợp `PC-04` mô hình suy luận thêm một hàm lambda phản ứng (`addVisitsToOwner`) không có cạnh gọi trực tiếp trên đồ thị tĩnh nên bị bộ kiểm tra đường đi từ chối.
 3. **Mới thực nghiệm trên 1 mô hình LLM duy nhất (`gemini-3.5-flash-lite` miễn phí):** Nhóm chưa có điều kiện chạy đối chứng thêm với một mô hình mạnh hơn (như GPT-4o hoặc Claude) để kiểm tra mức độ phụ thuộc vào mô hình.
 4. **Phần chưa làm (dự kiến triển khai ở giai đoạn tiếp theo sau khi thầy góp ý):**
-   - Toàn bộ mã nguồn mới, 18 kịch bản kiểm thử, 5 bảng/4 biểu đồ tổng hợp và giao diện Web Demo nâng cấp đã được đẩy lên nhánh riêng `feat/m1-m9-benchmark-and-results` trên GitHub để thầy xem trực tiếp (còn bộ log thô dung lượng lớn và file mã hóa API key vẫn giữ cục bộ trong `handoff-out/` theo `.gitignore`).
+   - Toàn bộ mã nguồn mới, 18 kịch bản kiểm thử, 5 bảng/4 biểu đồ tổng hợp và giao diện Web Demo nâng cấp đã được cập nhật lên nhánh `main` trên GitHub để thầy xem trực tiếp (còn bộ log thô dung lượng lớn và file mã hóa API key vẫn giữ cục bộ trong `handoff-out/` theo `.gitignore`).
    - Chờ thầy góp ý về quy mô bộ benchmark (18 ca hay mở rộng 24 ca) và việc chạy bổ sung mô hình LLM thứ 2 trước khi chốt số liệu cuối.
    - Chưa bắt đầu viết bản thảo bài báo tiếng Anh (M10–M11) và báo cáo tổng kết đề tài tiếng Việt.
 
