@@ -22,6 +22,17 @@ node demo/petclinic-workbench/server.mjs --allow-run
 
 Mở **http://127.0.0.1:8790**. Nếu port đang dùng, thêm `--port 8791`. Server chỉ lắng nghe loopback (`127.0.0.1`), áp dụng CSP nghiêm ngặt, kiểm tra Host/Origin/Token và danh sách route/ảnh allowlist cố định.
 
+## Ảnh chụp màn hình thực tế (xem nhanh trên GitHub)
+
+### 1. Tổng quan chỉ số M8–M9 & bộ lọc 18 kịch bản
+![Tổng quan KPI M8-M9 và bộ lọc kịch bản](screenshots/01_overview_kpis.png)
+
+### 2. Đồ thị đường phụ thuộc 1–3 hop & Patch thay đổi (`OB-07` · Online Boutique gRPC)
+![Đồ thị phụ thuộc 1-3 hop và Patch thay đổi OB-07](screenshots/02_explorer_ob07_graph_diff.png)
+
+### 3. So sánh trực tiếp 3 cột `B1` · `B4` · `B5` (`OB-07`: B4 bỏ sót 6 hàm, B5 đạt 7/7)
+![So sánh 3 phương pháp B1 B4 B5 trên OB-07](screenshots/03_explorer_ob07_b1_b4_b5.png)
+
 ---
 
 ## Chi tiết phần Sandbox PetClinic P02/P03 (Bản gốc 05/11)

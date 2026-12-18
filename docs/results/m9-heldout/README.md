@@ -3,7 +3,7 @@
 Thư mục này chứa bản sao nguyên byte (đối chiếu bằng [`checksums.sha256`](checksums.sha256)) từ gói kết quả đã kiểm toán `handoff-out/paper-artifacts/20261209T043752988Z-5cdcfa2b/` (nguồn chạy thật trên `gemini-3.5-flash-lite`, `temperature = 0`, truy vấn ChromaDB 100% phía provider, khóa benchmark `d7f04368...`).
 
 - **Báo cáo tiến độ gọn gửi thầy:** [`docs/BAO_CAO_TIEN_DO_GUI_THAY.md`](../../BAO_CAO_TIEN_DO_GUI_THAY.md)
-- **Phiếu rà soát chéo 18 kịch bản:** [`docs/CHECKLIST_RA_SOAT_BENCHMARK_V1.md`](../../CHECKLIST_RA_SOAT_BENCHMARK_V1.md)
+- **Web Demo trực quan (kèm ảnh):** [`demo/petclinic-workbench/README.md`](../../../demo/petclinic-workbench/README.md)
 - **Phân tích lỗi chi tiết từng ca:** [`error_analysis_report.md`](error_analysis_report.md)
 
 ---

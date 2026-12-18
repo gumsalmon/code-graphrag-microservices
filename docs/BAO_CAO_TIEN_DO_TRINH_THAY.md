@@ -26,7 +26,7 @@ Toàn bộ pipeline chạy offline trong container Docker chuẩn hóa `code-gra
 ## 2. Bộ Dữ liệu `Microservice Impact Benchmark v1.0` (Đã Khóa SHA-256)
 
 - **Quy mô:** `18` kịch bản (`9` PetClinic REST + `9` Online Boutique gRPC), chia tách cứng **`4` ca `dev`** và **`14` ca Held-out `test`** (`18/18` patch vượt `git apply --check`, `92` file khóa SHA-256 `d7f043687753e8c18cd284896614f8acdef040bd75e9f2ebe6863277b8729ea3`).
-- **Phiếu ký rà soát chéo con người (*How2Bench* ICML 2026):** [CHECKLIST_RA_SOAT_BENCHMARK_V1.md](file:///c:/Tapchiquocte/code-graphrag-microservices/docs/CHECKLIST_RA_SOAT_BENCHMARK_V1.md) (đang sẵn sàng cho Huy, Phát, Hiển và Thầy ký rà soát chéo).
+- **Quy ước gắn nhãn & hồ sơ bằng chứng:** [PROTOCOL.md](../benchmark/v1/PROTOCOL.md) và [REVIEW_LOG.json](../benchmark/v1/REVIEW_LOG.json).
 
 ---
 
@@ -68,4 +68,4 @@ Mọi con số dưới đây truy vết 1-1 tới gói bằng chứng bất bi�
 
 1. **Mốc M10–M11 (Biên soạn Bản thảo Bài báo Tiếng Anh 8 Mục + Truy vết 1-1):** Viết hoàn chỉnh `docs/manuscript/v1_journal/main.tex` và `references.bib` (định vị so với *MICROSCOPE* ICSE'25, *SAVAT* ECSA'25, *Chinthareddy* 2026, *CodexGraph* NAACL'25, *Han et al.* KDD'26, *GraphRAG-Bench* ICLR'26, *How2Bench* ICML'26, *Abdelfattah* 2025) gắn trực tiếp 5 bảng `.tex` và 4 hình `.pdf` đã kiểm toán `0` sai lệch từ M9.
 2. **Mốc M12 (Gói Tái lập Phòng sạch, Demo Học liệu & Báo cáo Tổng kết Tiếng Việt):** Hoàn thiện `REPRODUCIBILITY.md`, `scripts/verify_reproducibility_package.mjs`, cập nhật chế độ xem kết quả M8 cho `demo/petclinic-workbench`, và lập dự thảo Báo cáo tổng kết nghiệm thu đề tài.
-3. **Điểm xin Thầy xác nhận trước khi chốt format nộp bài:** Tên tạp chí đích (0,75–1,0 điểm HĐGSNN — IEEE / Elsevier / Springer) để định dạng đúng template `.tex` ngay từ M10, và xác nhận biên bản rà soát chéo 18 kịch bản trong `CHECKLIST_RA_SOAT_BENCHMARK_V1.md`.
+3. **Điểm xin Thầy xác nhận trước khi chốt format nộp bài:** Tên tạp chí đích (0,75–1,0 điểm HĐGSNN — IEEE / Elsevier / Springer) để định dạng đúng template `.tex` ngay từ M10, và hướng chốt bộ kịch bản kiểm thử (giữ 18 ca hay mở rộng thêm).

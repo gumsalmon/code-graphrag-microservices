@@ -3,8 +3,8 @@
 **Đề tài:** Nghiên cứu ứng dụng GraphRAG trong phân tích tác động mã nguồn đa dịch vụ cho kiến trúc Microservices  
 **Giảng viên hướng dẫn:** Hoàng Mạnh Hà  
 **Nhóm thực hiện:** Ngô Đức Huy (3123411117), Giảng Văn Hiển (3123411091), Phạm Nguyên Phát (3123411221)  
-**Ngày báo cáo:** 09/12/2026  
-**Xem nhanh trên GitHub:** [Bảng & 4 biểu đồ kết quả](results/m9-heldout/README.md) · [Bộ 18 kịch bản kiểm thử](../benchmark/v1/PROTOCOL.md) · [Phiếu rà soát chéo 18 ca](CHECKLIST_RA_SOAT_BENCHMARK_V1.md) · [Phân tích lỗi chi tiết](results/m9-heldout/error_analysis_report.md)
+**Ngày báo cáo:** 09/12/2026 *(cập nhật hiện trạng Web Demo: 16/12/2026)*  
+**Xem nhanh trên GitHub:** [Bảng & 4 biểu đồ kết quả](results/m9-heldout/README.md) · [Web Demo trực quan (kèm ảnh)](../demo/petclinic-workbench/README.md) · [Bộ 18 kịch bản kiểm thử](../benchmark/v1/PROTOCOL.md) · [Phân tích lỗi chi tiết](results/m9-heldout/error_analysis_report.md)
 
 ---
 
@@ -26,6 +26,9 @@
 3. **Xây dựng bộ kịch bản kiểm thử (18 ca) và chạy thực nghiệm:**
    - Nhóm tạo 18 kịch bản sửa mã nguồn (9 ca PetClinic, 9 ca Online Boutique), gồm 4 loại: đổi tham số đầu vào, đổi cấu trúc dữ liệu trả về, đổi hành vi/fallback, và ca âm tính (thay đổi tương thích ngược, không gây lỗi).
    - Chia làm **4 ca phát triển (`dev`)** để chỉnh lỗi hệ thống và **14 ca kiểm thử (`test`)** để đánh giá. Trên 14 ca `test`, nhóm chạy lặp **3 lần** cho cặp đối chứng chính và chạy thêm 3 phép thử bỏ từng thành phần (độ sâu 1/2/3 hop, bỏ thông tin hợp đồng API/Proto, và tự tìm hàm bị sửa bằng tìm kiếm ngữ nghĩa).
+
+4. **Nâng cấp giao diện Web Demo trực quan (`demo/petclinic-workbench/`):**
+   - Mở rộng từ bản kiểm kỹ thuật PetClinic P02/P03 cũ thành màn hình tổng hợp hiển thị trực tiếp dữ liệu thật của cả hai hệ thống (18 kịch bản, đồ thị phụ thuộc 1–3 hop bấm xem mã nguồn gốc, bản vá tô màu diff, so sánh trực tiếp 3 cột `B1`/`B4`/`B5` & Ablation, 4 biểu đồ 300 DPI và 5 bảng kết quả M9), chạy cục bộ bằng 1 lệnh `node demo/petclinic-workbench/server.mjs` (không cần Docker ở chế độ chỉ xem; giữ nguyên phần sandbox P02/P03 cũ). Xem ảnh chụp màn hình trực tiếp tại [`demo/petclinic-workbench/README.md`](../demo/petclinic-workbench/README.md).
 
 ---
 
@@ -77,9 +80,9 @@ Nhóm xin báo cáo thẳng các hạn chế hiện có để thầy góp ý tr�
 2. **Tỷ lệ bị loại do lỗi định dạng trích dẫn ở Code-GraphRAG còn cao (8/42 lượt chính, 26/154 lượt toàn bộ):** Lỗi phổ biến nhất là LLM tự đổi ký tự `tab` của mã Go thành dấu cách khi trích từ bản vá (9/26 lỗi), và trường hợp `PC-04` mô hình suy luận thêm một hàm lambda phản ứng (`addVisitsToOwner`) không có cạnh gọi trực tiếp trên đồ thị tĩnh nên bị bộ kiểm tra đường đi từ chối.
 3. **Mới thực nghiệm trên 1 mô hình LLM duy nhất (`gemini-3.5-flash-lite` miễn phí):** Nhóm chưa có điều kiện chạy đối chứng thêm với một mô hình mạnh hơn (như GPT-4o hoặc Claude) để kiểm tra mức độ phụ thuộc vào mô hình.
 4. **Phần chưa làm (dự kiến triển khai ở giai đoạn tiếp theo sau khi thầy góp ý):**
-   - Toàn bộ mã nguồn mới, 18 kịch bản kiểm thử và 5 bảng/4 biểu đồ tổng hợp đã được đẩy lên nhánh riêng `feat/m1-m9-benchmark-and-results` trên GitHub để thầy xem trực tiếp (còn bộ log thô dung lượng lớn và file mã hóa API key vẫn giữ cục bộ trong `handoff-out/` theo `.gitignore`).
-   - Chưa cập nhật giao diện web demo cũ (`demo/petclinic-workbench`) để hiển thị kết quả mới của Online Boutique và phần so sánh LLM.
-   - Chưa bắt đầu viết bản thảo bài báo tiếng Anh và báo cáo tổng kết đề tài tiếng Việt.
+   - Toàn bộ mã nguồn mới, 18 kịch bản kiểm thử, 5 bảng/4 biểu đồ tổng hợp và giao diện Web Demo nâng cấp đã được đẩy lên nhánh riêng `feat/m1-m9-benchmark-and-results` trên GitHub để thầy xem trực tiếp (còn bộ log thô dung lượng lớn và file mã hóa API key vẫn giữ cục bộ trong `handoff-out/` theo `.gitignore`).
+   - Chờ thầy góp ý về quy mô bộ benchmark (18 ca hay mở rộng 24 ca) và việc chạy bổ sung mô hình LLM thứ 2 trước khi chốt số liệu cuối.
+   - Chưa bắt đầu viết bản thảo bài báo tiếng Anh (M10–M11) và báo cáo tổng kết đề tài tiếng Việt.
 
 ---
 
